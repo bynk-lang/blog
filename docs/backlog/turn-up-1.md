@@ -6,7 +6,7 @@ level: first-steps
 repo: turn-up/01-an-event
 tags: [getting-started, types, validation]
 status: published
-pr:
+pr: 43
 published: 2026-12-05
 video: none
 ---
