@@ -13,9 +13,9 @@ bynkVersion: 0.655.0
 
 An event needs a title and a number of places. "Fifty places" is fine.
 "Minus three places" isn't, and nor is "a hundred thousand places" for a
-workshop in a room above a pub. The usual fix is a function that checks, and
-a rule that everyone has to remember to call it. This post puts the rule
-somewhere it can't be forgotten.
+workshop in a room above a pub. The usual fix is a function that checks,
+which everyone has to remember to call. This post puts the rule somewhere it
+can't be forgotten.
 
 ## Where we are
 
@@ -150,7 +150,8 @@ Three things are new here:
 
 Why `Gathering` and not `Event`? In this series an *event* is the thing
 people sign up for, but in part 6 we'll meet Bynk's own events, messages
-between contexts, and one word mustn't mean two things in the code.
+between contexts (the deployable parts of a program, which part 2
+introduces), and one word mustn't mean two things in the code.
 
 Run `bynk check`. It says nothing, which means it's happy. Job done?
 
@@ -170,8 +171,10 @@ type Capacity = Int where InRange(1, 500)
 
 `where` makes `Capacity` a **refined type**: a base type, `Int`, plus a rule
 that every value has to keep. `InRange(1, 500)` is a predicate, a rule that's
-true or false for each value, and both ends are included. Now use it in the
-record:
+true or false for each value, and both ends are included. If you've used
+TypeScript, it's close to a branded type and the function that makes one,
+except that the language writes the function and knows the rule. Now use it
+in the record:
 
 ```bynk nocheck
 type Gathering = {
@@ -271,14 +274,15 @@ which checks a value against the rule. That can fail, so it returns a
 **`Result`**: either `Ok` with a `Capacity` inside, or `Err` with a
 `ValidationError` saying which rule was broken. `let` names a value, and `?`
 after a `Result` unwraps an `Ok`, or returns the `Err` from the function
-straight away. So `gathering` either builds the record, or reports the first
+straight away, as it does in Rust. So `gathering` either builds the record, or reports the first
 field that's wrong ([handle failure with Result](https://bynk-lang.org/book/tutorials/failure-and-result/)).
 
 ### 7. Break the rule yourself
 
 `.of` is for values from outside. What about a number you write in the code?
 Add a function to the end of `src/gatherings.bynk` for a small room, with a
-deliberate mistake: no places at all.
+deliberate mistake: no places at all. (Its doc comment already describes the
+fixed version.)
 
 ```bynk nocheck
 ---
@@ -356,13 +360,14 @@ suite gatherings {
 }
 ```
 
-A **`suite`** groups tests, and each **`case`** is one test with a name. The
-suite is named after the commons it tests, so it can use `gathering` and
-`Capacity` directly. `expect … is Ok(_)` passes when the value has that
-shape, whatever is inside it. Every case needs a start time, and a suite
-can't hold a `let` of its own, so `opening()` is a small helper function that
-makes one. The last case calls `smallRoom()`, which only compiles because 12 is in
-range.
+A **`suite`** groups tests, and each **`case`** is one test with a name. A
+suite names the commons or context it tests, so `suite gatherings` tests
+`commons gatherings`, and can use `gathering` and `Capacity` directly. Give it
+a name that isn't a commons or context, and `bynk test` refuses it. `expect …
+is Ok(_)` passes when the value has that shape, whatever is inside it. Every
+case needs a start time, and a suite can't hold a `let` of its own, so
+`opening()` is a small helper function that makes one. The last case calls
+`smallRoom()`, which only compiles because 12 is in range.
 
 ## Check it works
 
