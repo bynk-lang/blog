@@ -1,7 +1,8 @@
 // The social preview card for a page: a 1200×630 PNG with the post's series,
 // its title and who it is written for, on the brand's dark ground with the
-// Bynk mark. Links shared on LinkedIn, Mastodon or Slack show it
-// (src/pages/og/, src/routeData.ts).
+// Bynk bento mark (the Bynk Playground design system's bynk-bento-on-dark.svg).
+// Links shared on LinkedIn, Mastodon or Slack show it (src/pages/og/,
+// src/routeData.ts).
 //
 // The card is drawn as SVG and rasterised with sharp, so it needs no browser.
 // SVG text does not wrap, so the title is broken into lines here, by an
@@ -76,12 +77,13 @@ export function cardSvg({ title, eyebrow, footnote }: Card): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}" viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}">
   <rect width="100%" height="100%" fill="${GROUND}"/>
   <rect x="0" y="0" width="${OG_WIDTH}" height="8" fill="${BRAND}"/>
-  <g transform="translate(${PAD} 72) scale(2.5)">
-    <rect x="1" y="1" width="22" height="10" rx="3" fill="#f2b134"/>
-    <rect x="1" y="13" width="10" height="10" rx="3" fill="#3cc4a6"/>
-    <rect x="13.5" y="13.5" width="9" height="9" rx="2.5" fill="#1d2825" stroke="#5f7a70"/>
+  <g transform="translate(${PAD} 72) scale(0.25)">
+    <rect x="0" y="0" width="200" height="144" rx="14" fill="${BRAND}"/>
+    <rect x="216" y="0" width="120" height="144" rx="14" fill="${ACCENT}"/>
+    <rect x="0" y="160" width="120" height="80" rx="14" fill="${INK}"/>
+    <rect x="136" y="160" width="200" height="80" rx="14" fill="#1d2825" stroke="#5f7a70" stroke-width="2"/>
   </g>
-  <text x="${PAD + 78}" y="120" font-family="${FONT}" font-size="44" font-weight="700" fill="${INK}">Bynk<tspan fill="${BRAND}">.</tspan><tspan dx="14" font-weight="500" fill="${MUTED}">Blog</tspan></text>
+  <text x="${PAD + 104}" y="120" font-family="${FONT}" font-size="44" font-weight="700" fill="${INK}">Bynk<tspan fill="${BRAND}">.</tspan><tspan dx="14" font-weight="500" fill="${MUTED}">Blog</tspan></text>
   ${eyebrow ? `<text x="${PAD}" y="${titleTop - size - 16}" font-family="${FONT}" font-size="30" font-weight="600" fill="${ACCENT}">${escape(eyebrow)}</text>` : ""}
   <text font-family="${FONT}" font-size="${size}" font-weight="700" fill="${INK}">${tspans}</text>
   <text x="${PAD}" y="${OG_HEIGHT - 64}" font-family="${FONT}" font-size="28" fill="${MUTED}">${escape(
