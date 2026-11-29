@@ -81,13 +81,19 @@ This guide covers the video itself.
   less in it.
 - **Keep text clear of the subtitles.** Leave the bottom fifth of the frame
   free for subtitles and captions.
-- **Use the brand.** Background `#0e1513`, accent `#5fd3a5`, Instrument Sans
-  for prose and JetBrains Mono for code.
+- **Use the brand.** Take the mark and colours from the Bynk Playground
+  design system (its Logos group), never from the social card or an older
+  file. The mark is the four-block bento: `bynk-bento-on-dark.svg` on dark
+  grounds, `bynk-bento-on-light.svg` on light ones, used as they are, never
+  redrawn or recoloured. The palette on the dark ground `#0e1513`: amber
+  `#f2b134`, teal accent `#3cc4a6`, ink `#e8efe9`, muted text `#9fb0a8`,
+  raised surface `#1d2825` with a `#5f7a70` outline. Instrument Sans for
+  prose and JetBrains Mono for code.
 - **Open with the brand.** Every video starts with a short branded opening,
-  about 3.5 seconds: the three-block Bynk mark builds a block at a time, then
-  "Bynk. Blog" and the series name. It uses the brand of the blog's social
-  card (`src/lib/og.ts`): ground `#0e1513`, amber `#f2b134`, teal `#3cc4a6`,
-  and the amber bar along the top. The part's title card follows it.
+  about 3.5 seconds: the four-block bento mark builds a block at a time
+  (amber, teal, ink, then the outlined block), then "Bynk. Blog" and the
+  series name, on the dark ground with the amber bar along the top. The
+  part's title card follows it.
 - **End with 20 seconds for the end screen.** After the recap, hold 20
   seconds of brand ground for YouTube's end screen elements: the mark and
   "Bynk. Blog" top left, `bynk-lang.org/blog` bottom left, and nothing in the
