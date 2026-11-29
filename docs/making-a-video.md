@@ -82,8 +82,10 @@ This guide covers the video itself.
 - **Keep text clear of the subtitles.** Leave the bottom fifth of the frame
   free for subtitles and captions.
 - **Use the brand.** Take the mark and colours from the Bynk Playground
-  design system (its Logos group), never from the social card or an older
-  file. The mark is the four-block bento: `bynk-bento-on-dark.svg` on dark
+  design system (its Logos group), never from another copy such as the
+  social card or the favicon. The design system isn't in this repository:
+  ask the blog's maintainers for its brand files, as for the pipeline below.
+  The mark is the four-block bento: `bynk-bento-on-dark.svg` on dark
   grounds, `bynk-bento-on-light.svg` on light ones, used as they are, never
   redrawn or recoloured. The palette on the dark ground `#0e1513`: amber
   `#f2b134`, teal accent `#3cc4a6`, ink `#e8efe9`, muted text `#9fb0a8`,
@@ -91,14 +93,16 @@ This guide covers the video itself.
   prose and JetBrains Mono for code.
 - **Open with the brand.** Every video starts with a short branded opening,
   about 3.5 seconds: the four-block bento mark builds a block at a time
-  (amber, teal, ink, then the outlined block), then "Bynk. Blog" and the
-  series name, on the dark ground with the amber bar along the top. The
+  (amber, teal, ink, then the outlined block), then the wordmark
+  "Bynk. Blog" (the amber full stop is part of it) and the series name, on the dark ground with the amber bar along the top. The
   part's title card follows it.
-- **End with 20 seconds for the end screen.** After the recap, hold 20
-  seconds of brand ground for YouTube's end screen elements: the mark and
-  "Bynk. Blog" top left, `bynk-lang.org/blog` bottom left, and nothing in the
-  middle, where YouTube puts the next video and the subscribe button. The
-  narration has finished before it starts.
+- **End with 20 seconds for the end screen.** After the recap and the
+  next-step line, hold 20 seconds of brand ground for YouTube's end screen
+  elements: the mark and "Bynk. Blog" top left, `bynk-lang.org/blog` bottom
+  left, and nothing in the middle. Place the next video and the subscribe
+  button there in YouTube Studio. The narration has finished before it
+  starts, so there are no subtitles and the bottom-left text can sit in the
+  bottom fifth.
 
 ## Checking a render
 
