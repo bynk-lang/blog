@@ -132,6 +132,7 @@ anything new to it. The list is a draft from the plan above; the code decides.
 | 1 | Records (`{ title: Title, … }`) | A type made of named fields. |
 | 1 | `Instant` | A point in time. |
 | 1 | `fn … -> T { … }` | A function; its last expression is the value it returns. Part 1 uses one to show a literal checked when it compiles (the Book's [refined types tutorial](https://bynk-lang.org/book/tutorials/refined-types/) does the same). |
+| 1 | `let` and `?` | `let` names a value; `?` after a `Result` unwraps an `Ok`, or returns the `Err` straight away. |
 | 1 | `.of` and `Result` | Making a refined value from an unchecked one can fail, so it returns `Ok` or `Err`. |
 | 1 | Literal admission | A literal is checked against the rule when the code compiles. |
 | 1 | `suite` and `case` | Tests, grouped. |

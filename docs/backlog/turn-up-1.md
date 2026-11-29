@@ -5,9 +5,9 @@ workingTitle: "An event, and the rules it keeps"
 level: first-steps
 repo: turn-up/01-an-event
 tags: [getting-started, types, validation]
-status: ready                     # 01-an-event/ merged in bynk-lang/turn-up#1
+status: published
 pr:
-published:
+published: 2026-12-05
 video: none
 ---
 
@@ -44,7 +44,7 @@ live?
    `.gitignore`, `src/turnup.bynk`, a "hello" HTTP service left alone until
    part 2). Plain `bynk new turn-up` fails: a dash isn't legal in a Bynk name,
    so show the error and the `--name` fix. Run `bynk test` ("no tests found").
-   If the reader uses git, have them add `/out` to `.gitignore`: `bynk check`
+   If the reader uses git, have them add `/out` to `.gitignore`: `bynk test`
    writes compiled TypeScript there and the scaffold doesn't ignore it
    (bynk-lang/bynk#4361; drop this if a release fixes it).
 2. A commons for the domain, and `type Capacity = Int where …` (1 to 500).
