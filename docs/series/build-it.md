@@ -135,7 +135,7 @@ anything new to it. The list is a draft from the plan above; the code decides.
 | 1 | `.of` and `Result` | Making a refined value from an unchecked one can fail, so it returns `Ok` or `Err`. |
 | 1 | Literal admission | A literal is checked against the rule when the code compiles. |
 | 1 | `suite` and `case` | Tests, grouped. |
-| 2 | `context` | A deployable unit that owns services and agents. `bynk new` already makes one (`src/turn_up.bynk`), so part 1's tour shows it in passing; part 2 explains it. |
+| 2 | `context` | A deployable unit that owns services and agents. `bynk new` already makes one (`src/turnup.bynk`, from `bynk new turn-up --name turnup`), so part 1's tour shows it in passing; part 2 explains it. |
 | 2 | `service … from http` and `on POST(…)` | A service and the requests it answers. |
 | 2 | `by Visitor` | Who may call the route; anyone, for now. |
 | 2 | `Effect[…]` and `HttpResult` | A handler's result, with its effects in the type. |
