@@ -1,6 +1,7 @@
 // The social preview card for a page: a 1200×630 PNG with the post's series,
 // its title and who it is written for, on the brand's dark ground with the
 // Bynk bento mark (the Bynk Playground design system's bynk-bento-on-dark.svg).
+// A post in a series shows its series glyph and colour (docs/design.md).
 // Links shared on LinkedIn, Mastodon or Slack show it (src/pages/og/,
 // src/routeData.ts).
 //
@@ -12,6 +13,8 @@
 // face in the stack. The estimate is DejaVu Sans Bold's, so a title fits in
 // any of them; in a narrower face its lines are just a little shorter.
 import sharp from "sharp";
+import type { SeriesId } from "./ladder";
+import { LOOK, glyphShapes } from "./series-look";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -22,6 +25,7 @@ const INK = "#e8efe9";
 const MUTED = "#9fb0a8";
 const BRAND = "#f2b134";
 const ACCENT = "#3cc4a6";
+const RAISED = "#1d2825";
 const FONT = "'Instrument Sans', Inter, 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif";
 
 const PAD = 80;
@@ -63,11 +67,13 @@ export interface Card {
   title: string;
   /** Above the title: the post's series, or what the page is. */
   eyebrow?: string;
+  /** The post's series: the eyebrow takes its colour and glyph. */
+  series?: SeriesId;
   /** Below the title: who the post is written for. */
   footnote?: string;
 }
 
-export function cardSvg({ title, eyebrow, footnote }: Card): string {
+export function cardSvg({ title, eyebrow, series, footnote }: Card): string {
   const { lines, size } = fitTitle(title);
   const lineHeight = Math.round(size * 1.12);
   const titleTop = 290;
@@ -84,12 +90,27 @@ export function cardSvg({ title, eyebrow, footnote }: Card): string {
     <rect x="136" y="160" width="200" height="80" rx="14" fill="#1d2825" stroke="#5f7a70" stroke-width="2"/>
   </g>
   <text x="${PAD + 104}" y="120" font-family="${FONT}" font-size="44" font-weight="700" fill="${INK}">Bynk<tspan fill="${BRAND}">.</tspan><tspan dx="14" font-weight="500" fill="${MUTED}">Blog</tspan></text>
-  ${eyebrow ? `<text x="${PAD}" y="${titleTop - size - 16}" font-family="${FONT}" font-size="30" font-weight="600" fill="${ACCENT}">${escape(eyebrow)}</text>` : ""}
+  ${eyebrowSvg(eyebrow, series, titleTop - size - 16)}
   <text font-family="${FONT}" font-size="${size}" font-weight="700" fill="${INK}">${tspans}</text>
   <text x="${PAD}" y="${OG_HEIGHT - 64}" font-family="${FONT}" font-size="28" fill="${MUTED}">${escape(
     [footnote, "bynk-lang.org/blog"].filter(Boolean).join("  ·  "),
   )}</text>
 </svg>`;
+}
+
+/**
+ * The eyebrow on its baseline `y`: in a post's series, the series glyph 30px
+ * tall and the series title in the series colour; otherwise accent text.
+ */
+function eyebrowSvg(eyebrow: string | undefined, series: SeriesId | undefined, y: number): string {
+  if (!eyebrow) return "";
+  const text = (x: number, fill: string) =>
+    `<text x="${x}" y="${y}" font-family="${FONT}" font-size="30" font-weight="600" fill="${fill}">${escape(eyebrow)}</text>`;
+  if (!series) return text(PAD, ACCENT);
+  const { dark } = LOOK[series];
+  const height = 30;
+  const glyph = `<g transform="translate(${PAD} ${y - 25}) scale(${height / 244}) translate(2 2)">${glyphShapes(series, dark, RAISED)}</g>`;
+  return glyph + text(PAD + Math.round((height * 340) / 244) + 12, dark);
 }
 
 export async function cardPng(card: Card): Promise<Buffer> {

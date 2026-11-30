@@ -112,3 +112,32 @@
 .post-video a:hover {
   text-decoration: underline;
 }
+
+/* The series look (docs/design.md): each series' colour and glyph. The
+   colour is set as --series-colour where the series is named, and colours
+   only the glyph and the kicker's link. */
+.series-glyph {
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.1em;
+}
+.post-kicker a.series-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375em;
+  color: var(--series-colour);
+}
+.series h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+/* The heading stays ink: the glyph carries the series colour. */
+.series h3 a {
+  color: var(--bynk-ink);
+}
+.series-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

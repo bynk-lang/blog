@@ -4,6 +4,8 @@
 // published posts yet is left out, so the home page never shows an empty one.
 import PostList from "./PostList.astro";
 import { SERIES, posts, seriesHref, type SeriesId } from "../lib/ladder";
+import { LOOK } from "../lib/series-look";
+import SeriesGlyph from "./SeriesGlyph.astro";
 
 const all = await posts();
 const shown = (Object.keys(SERIES) as SeriesId[]).filter((id) => all.some((post) => post.data.series === id));
@@ -12,7 +14,8 @@ const shown = (Object.keys(SERIES) as SeriesId[]).filter((id) => all.some((post)
 {
   shown.map((id) => (
     <section class="series">
-      <h3 id={id}>
+      <h3 id={id} style={`--series-colour: var(${LOOK[id].token})`}>
+        <SeriesGlyph id={id} size="1.25em" />
         <a href={seriesHref(id)}>{SERIES[id].title}</a>
       </h3>
       <p>{SERIES[id].blurb}</p>

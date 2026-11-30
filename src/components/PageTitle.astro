@@ -10,10 +10,14 @@
 // to the <h1>, so a screen reader starting there still hears it straight
 // after the title.
 //
+// The series link takes the series colour and glyph (docs/design.md).
+//
 // The title itself is the site theme's, which labels the page for search
 // ("Blog · <title>", and the Blog section filter), as on the docs site.
 import Default from "@bynk-lang/site-theme/components/PageTitle.astro";
 import { SERIES, levelTitle, seriesHref } from "../lib/ladder";
+import { LOOK } from "../lib/series-look";
+import SeriesGlyph from "./SeriesGlyph.astro";
 
 const { entry } = Astro.locals.starlightRoute;
 const isPost = entry.id.startsWith("posts/") && entry.data.date !== undefined;
@@ -28,7 +32,12 @@ const shown = isPost && (series || level || version);
     <div class="post-title">
       <Default />
       <p class="post-kicker">
-        {series && id && <a href={seriesHref(id)}>{series.title}</a>}
+        {series && id && (
+          <a href={seriesHref(id)} class="series-link" style={`--series-colour: var(${LOOK[id].token})`}>
+            <SeriesGlyph id={id} />
+            {series.title}
+          </a>
+        )}
         {level && <span>{levelTitle(level)}</span>}
         {version && <span>Written for Bynk {version}</span>}
       </p>

@@ -1,0 +1,17 @@
+---
+// A series' glyph, inline, in the series colour for the current theme
+// (src/lib/series-look.ts). It is decorative: the series name always sits
+// beside it. `size` is its height, any CSS length; width follows.
+import { glyphShapes } from "../lib/series-look";
+import type { SeriesId } from "../lib/ladder";
+
+const { id, size = "1em" } = Astro.props as { id: SeriesId; size?: string };
+---
+
+<svg
+  class="series-glyph"
+  viewBox="-2 -2 340 244"
+  aria-hidden="true"
+  style={`height:${size};width:calc(${size} * 340 / 244)`}
+  set:html={glyphShapes(id, "var(--series-colour)", "var(--bynk-surface-raised)")}
+/>
