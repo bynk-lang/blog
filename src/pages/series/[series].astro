@@ -5,6 +5,8 @@
 // from the series name above its title (src/components/PageTitle.astro).
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { SERIES, href, levelTitle, posts, type SeriesId } from "../../lib/ladder";
+import { LOOK } from "../../lib/series-look";
+import SeriesGlyph from "../../components/SeriesGlyph.astro";
 
 export async function getStaticPaths() {
   const all = await posts();
@@ -25,7 +27,10 @@ const inlineCode = (text: string) => escape(text).replace(/`([^`]+)`/g, "<code>$
 <StarlightPage
   frontmatter={{ title: series.title, description: series.blurb, template: "splash", prev: false, next: false }}
 >
-  <p>{series.blurb}</p>
+  <div class="series-intro" style={`--series-colour: var(${LOOK[id].token})`}>
+    <SeriesGlyph id={id} size="3rem" />
+    <p>{series.blurb}</p>
+  </div>
   <ol class="series-list">
     {
       list.map((post) => (

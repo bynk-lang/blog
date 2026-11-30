@@ -11,6 +11,7 @@ export const getStaticPaths = (async () => {
     const card: Card = {
       title,
       eyebrow: series ? SERIES[series].title : undefined,
+      series,
       footnote: level ? levelTitle(level) : undefined,
     };
     return { params: { slug: post.id }, props: { card } };
