@@ -70,3 +70,5 @@ the longer lists of ideas, and an idea joins the backlog when it's written up.
 3. Write its plan here: what a post in it does, its shape (the headings every
    post uses), and a list of candidate posts.
 4. Add it to the table above.
+5. Give it a colour, glyph and device in the Bynk Blog design system and
+   in [design.md](../design.md#series).
