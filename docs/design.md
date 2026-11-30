@@ -18,6 +18,31 @@ the two disagree, the design system wins: fix this file.
 3. **Each series**: one colour, one glyph and one device. A series never adds
    a font, a radius or a new hue.
 
+## Palette
+
+The Playground tokens the blog uses, on the dark theme every card,
+thumbnail and video is drawn on. The site follows the reader's theme through
+`@bynk-lang/site-theme`.
+
+| Token | Dark | Use |
+|---|---|---|
+| `surface-ground` | `#0e1513` | The ground of every card, thumbnail and frame |
+| `surface-panel` | `#151e1b` | Code boxes and terminal panels in video |
+| `surface-raised` | `#1d2825` | The mark's fourth block; chips; outlined glyph blocks |
+| `line-strong` | `#5f7a70` | Outlines: the mark's fourth block, code boxes, chips |
+| `ink` | `#e8efe9` | Titles and text |
+| `ink-muted` | `#9fb0a8` | Secondary text, labels, the footnote |
+| `brand` | `#f2b134` | The brand bar, the mark's first block, the full stop |
+| `accent` | `#3cc4a6` | Worked or passed; the mark's second block |
+| `danger` | `#ff8a78` | Failed, with ✕ or the word |
+
+## Getting the brand files
+
+The bento mark (`bynk-bento-on-dark.svg`, `-on-light.svg`, `-tile.svg`) and
+the series glyph files aren't in this repository. They are in the design
+systems' asset groups linked above; if you can't open those links, ask the
+blog's maintainers for the files, as for the video pipeline.
+
 ## Rules everywhere
 
 - British English, sentence case, no exclamation marks, no emoji (YouTube

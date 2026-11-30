@@ -86,7 +86,10 @@ This guide covers the video itself.
   card, subtitles and code boxes. The mark is the four-block bento from the
   Bynk Playground design system's Logos group, used as it is, never redrawn
   or recoloured: `bynk-bento-on-dark.svg`, since video is always dark.
-  Instrument Sans for prose and JetBrains Mono for code.
+  The palette is in [design.md](design.md#palette). The mark and the series
+  glyph files aren't in this repository: see
+  [Getting the brand files](design.md#getting-the-brand-files). Instrument
+  Sans for prose and JetBrains Mono for code.
 - **Open with the brand.** Every video starts with a short branded opening,
   about 3.5 seconds: the four-block bento mark builds a block at a time
   (amber, teal, ink, then the outlined block), then the wordmark
