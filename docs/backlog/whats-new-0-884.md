@@ -6,7 +6,7 @@ level: building
 showcase: events
 tags: [deployment, security, http, tooling]
 status: published
-pr:
+pr: https://github.com/bynk-lang/blog/pull/49
 published: 2026-12-08
 video: none
 ---
