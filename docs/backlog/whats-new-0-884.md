@@ -1,17 +1,24 @@
 ---
-slug: whats-new-0-661
+slug: whats-new-0-884
 series: whats-new
-workingTitle: "What's new in Bynk: 0.639 to 0.661"
+workingTitle: "What's new in Bynk: 0.639 to 0.884"
 level: building
-showcase: [queues, scheduled-jobs]
-tags: [tooling, deployment]
-status: ready
+showcase: events
+tags: [deployment, security, http, tooling]
+status: published
 pr:
-published:
+published: 2026-12-08
 video: none
 ---
 
 ## Brief
+
+> **Drafted as `whats-new-0-884`.** v0.884.8 (2 December 2026) came out
+> before this item was drafted, so, as *Facts to check* allows, the post
+> covers v0.639.2 to v0.884.8 and leads with durable event delivery and typed
+> HTML. The outline below is the original plan for v0.661.1; its items are in
+> the post under *What changed* and *If you're upgrading*.
+
 
 The series' first post, for anyone who has read the earlier posts or tried a
 showcase project. It covers v0.639.2 to v0.661.1 (released 24 Nov 2026), the

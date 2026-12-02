@@ -1,7 +1,7 @@
 ---
 slug: whats-new-next
 series: whats-new
-workingTitle: "What's new in Bynk: 0.661 to (the current release)"
+workingTitle: "What's new in Bynk: 0.884 to (the current release)"
 level: building
 showcase:
 tags: [tooling]
@@ -13,7 +13,7 @@ video: none
 
 ## Brief
 
-The second monthly look back, covering the releases after v0.661.1. Write it
+The second monthly look back, covering the releases after v0.884.8. Write it
 up in full once those releases are out: until then this item is a
 placeholder that keeps the series in the queue. The slug becomes
 `whats-new-<last version>`, matching the first post.
@@ -27,12 +27,7 @@ To decide when written up.
 Follow the series' shape (the headline, what changed, if you're upgrading,
 behind the decisions, try it).
 
-Candidates already merged after v0.661.1 (from `unreleased.md` on 25 Nov
-2026, at v0.700.1):
-
-- An `HttpResult` takes `withHeader`, `retryAfter`, `at` and `download` for
-  response headers, and `headers()` reads them in a test (v0.700.0).
-- Read the rest of `unreleased.md` and the release pages when writing up.
+Read `unreleased.md` and the release pages after v0.884.8 when writing up.
 
 ## Code to quote
 
@@ -49,5 +44,5 @@ To decide.
 
 ## Video angle
 
-The same workbench and trays as the first *What's new*, so the series has a
-recognisable look.
+The same look as the first *What's new* video, if it has one, so the series
+is recognisable.
