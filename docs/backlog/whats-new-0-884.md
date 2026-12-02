@@ -7,7 +7,7 @@ showcase: events
 tags: [deployment, security, http, tooling]
 status: published
 pr: https://github.com/bynk-lang/blog/pull/49
-published: 2026-12-08
+published: 2026-12-02
 video: none
 ---
 

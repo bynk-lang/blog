@@ -1,7 +1,7 @@
 ---
 title: "Events you can count on"
 description: "Bynk 0.640 to 0.884: durable event delivery with retries and dead letters, typed HTML pages, API keys and rate limits, and what to change to upgrade."
-date: 2026-12-08
+date: 2026-12-02
 authors: matthew
 tags: [deployment, security, http, tooling]
 excerpt: "More than 560 releases in one look back: events that retry and dead-letter, HTML the compiler reads, and a checklist for upgrading."
@@ -11,11 +11,11 @@ showcase: events
 bynkVersion: 0.884.8
 ---
 
-Two weeks ago, [The checkout that doesn't know who's listening](../events/)
+Last week, [The checkout that doesn't know who's listening](../events/)
 ended with a candid list of what Bynk's events didn't do yet. A listener that
 failed wasn't tried again. Every listener heard every event, however narrow its
 pattern. And a listener that also called its publisher couldn't be deployed.
-Bynk 0.884.8, released on 2 December, crosses most of that list off.
+Bynk 0.884.8, released today, crosses most of that list off.
 
 This is the first post in *What's new in Bynk*, and it covers every release
 since the version the earlier posts were written against: **v0.639.2 to
