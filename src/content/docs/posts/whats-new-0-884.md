@@ -1,10 +1,10 @@
 ---
 title: "Events you can count on"
-description: "Bynk 0.640 to 0.884: durable event delivery with retries and dead letters, typed HTML pages, API keys and rate limits, and what to change to upgrade."
+description: "Bynk 0.639 to 0.884: durable event delivery with retries and dead letters, typed HTML pages, API keys and rate limits, and what to change to upgrade."
 date: 2026-12-02
 authors: matthew
 tags: [deployment, security, http, tooling]
-excerpt: "More than 560 releases in one look back: events that retry and dead-letter, HTML the compiler reads, and a checklist for upgrading."
+excerpt: "More than 560 versions in one look back: events that retry and dead-letter, HTML the compiler reads, and a checklist for upgrading."
 series: whats-new
 level: building
 showcase: events
@@ -35,7 +35,8 @@ failed too many times) beside it. The compiler creates and names both, and
 every listener whose pattern matches it, and each listener's Worker takes
 events off its own queue.
 
-That one change fixes the list from the events post:
+That one change fixes three items on the events post's list. Ordering is
+the exception, and it comes up below.
 
 - **A listener that faults is run again.** By default it's retried three
   times, with a growing wait between attempts, and then the event goes to the
@@ -235,7 +236,7 @@ The rest of the selection, a sentence or two each.
 ## If you're upgrading
 
 This span has a lot of breaking changes, as you'd expect of more than 560
-releases before 1.0. The Book's
+versions before 1.0. The Book's
 [Upgrading](https://bynk-lang.org/reference/upgrading/) page lists every one,
 newest first, with its fix. These are the ones most projects will meet:
 
@@ -249,8 +250,9 @@ newest first, with its fix. These are the ones most projects will meet:
   and `CLOUDFLARE_ACCOUNT_ID` set; `wrangler login` alone is no longer enough
   (v0.807.0 to v0.825.0).
 - **Event delivery changes meaning** with no change to your source
-  (v0.857.0, v0.866.0). A listener can see an event twice (its handler still
-  runs once per `eventId`), events arrive in any order, and an event over
+  (v0.857.0, v0.866.0). A listener can be sent an event more than once, but
+  a repeat of an `eventId` its handler has already handled is skipped, and
+  only a handler that faulted is run again; events arrive in any order, and an event over
   127,000 bytes faults its publisher. Deploy your listeners before a
   `--context` deploy of their publisher.
 - **Secrets are `Secret`s.** `Secrets.get` returns `Effect[Option[Secret]]`,
