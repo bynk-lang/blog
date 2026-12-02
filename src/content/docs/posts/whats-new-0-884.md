@@ -97,7 +97,10 @@ whose `\(name)` placeholders are the fields of a record. Smaller pieces can be
 written in code, as `html"…"` fragments. Either way, the compiler knows what
 each placeholder sits in, and escapes the value for that place: text, a quoted
 attribute or a URL. A value it can't make safe is a compile error, not a
-guess:
+guess. Escaping by context is familiar from Go's `html/template`, and JSX
+escapes text by default. What Bynk adds is that it all happens at compile
+time, with types: a URL has to be an `Href`, so it's checked once, where
+it's made, rather than sanitised on the way out:
 
 ```bynk nocheck
 type Item = {
@@ -168,7 +171,7 @@ The rest of the selection, a sentence or two each.
   `Retry-After` before the body is read (v0.743.0), and `key: identity`
   counts per signed-in caller (v0.759.0).
 - **API keys** (experimental). An `ApiKey` actor lets your customers mint, list
-  and revoke their own keys, stored only as peppered hashes, with no key
+  and revoke their own keys, stored only as hashes salted with a server-side secret, with no key
   handling written by hand (v0.824.0 onwards). The Book's
   [Issue API keys to your customers](https://bynk-lang.org/book/guides/actors/issue-api-keys-to-your-customers/)
   shows a whole service.
@@ -251,10 +254,15 @@ newest first, with its fix. These are the ones most projects will meet:
   (v0.807.0 to v0.825.0).
 - **Event delivery changes meaning** with no change to your source
   (v0.857.0, v0.866.0). A listener can be sent an event more than once, but
-  a repeat of an `eventId` its handler has already handled is skipped, and
-  only a handler that faulted is run again; events arrive in any order, and an event over
-  127,000 bytes faults its publisher. Deploy your listeners before a
-  `--context` deploy of their publisher.
+  a repeat of an `eventId` its handler has already handled is skipped.
+  A handler that faulted part-way is run again with the same `eventId`, so
+  what it did before the fault must be safe to repeat. Events also arrive
+  in any order, and an event over
+  127,000 bytes faults its publisher. A whole-project `bynk deploy` puts
+  things in the right order for you. A `--context` deploy of just a
+  publisher is refused until each of its listeners has been deployed once
+  on this version, so that every listener is reading its queue before
+  events start waiting in it.
 - **Secrets are `Secret`s.** `Secrets.get` returns `Effect[Option[Secret]]`,
   not a `String`. Call `reveal()` where the text must leave, and compare with
   `matches` (v0.776.0).
@@ -285,9 +293,10 @@ the one with the hardest trade-off is
 [1110](https://github.com/bynk-lang/bynk/blob/main/design/decisions/1110-event-ordering-best-effort.md),
 on ordering.
 
-**The problem.** Events used to be delivered by one Durable Object per
-publisher, which sent them to each listener in turn. Because it worked through
-them one at a time, it gave two partial promises: the events one handler
+**The problem.** Events used to be delivered by one Durable Object (a
+Cloudflare object with storage of its own, which handles its requests one at
+a time) per publishing context, which sent them to each listener in turn.
+Because it worked through them one at a time, it gave two partial promises: the events one handler
 emitted arrived in the order it emitted them, and so did the events of one
 agent's successive calls. Bynk documented both. But the same design was why a
 failed delivery was logged and dropped, why the publisher waited for every
@@ -330,7 +339,7 @@ it can.
 
 The [showcase](https://github.com/bynk-lang/showcase) projects are still
 pinned to 0.639.1, so they don't show these features yet. That's why the
-code in this post was written for it, from the Book and from the
+code in this post was adapted from the Book and from the
 [`events`](https://github.com/bynk-lang/showcase/tree/main/events) project,
 and checked against 0.884.8 rather than quoted from the showcase. For what's
 planned, see the

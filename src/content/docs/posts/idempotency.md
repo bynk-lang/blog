@@ -1,7 +1,7 @@
 ---
 title: "The order that arrived twice"
 description: "Idempotency keys and retried requests: why checking for a repeat isn't enough when two copies arrive at once, and how Bynk's claim and remember work together."
-date: 2026-12-02
+date: 2026-12-08
 authors: matthew
 tags: [http, concurrency, errors]
 excerpt: "A client that never saw an answer tries again. Bynk claims the key first, so one attempt does the work and every repeat gets its answer."

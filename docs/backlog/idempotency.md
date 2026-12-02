@@ -7,7 +7,7 @@ showcase: idempotency
 tags: [http, concurrency, errors]
 status: published
 pr: https://github.com/bynk-lang/blog/pull/38
-published: 2026-12-02
+published: 2026-12-08
 video: none
 ---
 

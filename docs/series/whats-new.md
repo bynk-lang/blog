@@ -7,9 +7,11 @@ what it means for code people have already written.
 
 Bynk is built in small, specified increments, and every merge gets its own
 version. Version 0.639 alone has more than thirty patch releases. So a post
-in this series covers a **span** of versions, not one release. Name the span
-in the title, such as "What's new in Bynk: 0.639 to 0.645", and say in the
-first paragraph which versions it covers.
+in this series covers a **span** of versions, not one release. The title is
+the post's own point, as for every post (see
+[Title and file name](../writing-a-post.md#title-and-file-name)), so name the
+span in the opening paragraphs instead, such as "v0.639.2 to v0.884.8", and
+in the slug and the description.
 
 Roughly one post a month is enough. Write one sooner if a notable change
 lands, such as a new capability, a breaking change, or a feature leaving
@@ -39,8 +41,10 @@ Use these as headings.
 2. **What changed.** The rest of the selection, grouped: the language, the
    tools (the compiler, `bynk` and the editor), and the platform (what runs
    on Cloudflare). A sentence or two each, with a link to the Book page.
-3. **If you're upgrading.** Every breaking change, with what to change in
-   your code. Say "none" if there aren't any: that's worth knowing too.
+3. **If you're upgrading.** The breaking changes, with what to change in
+   your code. Over a short span, list every one. Over a long span, list the
+   ones most projects will meet and link the Book's Upgrading page for the
+   rest. Say "none" if there aren't any: that's worth knowing too.
 4. **Behind the decisions.** One change explained in more depth, from its
    decision record: the problem, the options and why this one won.
 5. **Try it.** How to upgrade, and the showcase projects that show the new
