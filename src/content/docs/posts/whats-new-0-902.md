@@ -30,8 +30,9 @@ than when it arrives.
 A refined type is a type with a rule attached, such as
 `String where MaxLength(280)`. Until now, the length rules (`NonEmpty`,
 `MinLength(n)`, `MaxLength(n)` and `Length(n)`) applied only to a `String`.
-There was no way to say that an order holds at most fifty lines, so the only
-limit on a list in a request was the 1 MiB cap on the whole body.
+There was no way to say in a type that an order holds at most fifty lines,
+so the only limit Bynk enforced on a list in a request was the 1 MiB cap on
+the whole body.
 
 Since v0.901.0, the same four rules apply to a `List`, a `Set` and a `Map`,
 and since v0.902.0 to `Bytes`. Here is a bulk order for the warehouse in the
@@ -61,12 +62,13 @@ or straight on a record field, as `lines: List[Line] where MaxLength(50)`.
 Each element keeps its own rules too, so every line is still checked for a
 valid SKU and quantity.
 
-If you've used Zod, `z.array(line).max(50)` is the nearest thing in
+If you've used Zod, `z.array(line).min(1).max(50)` is the nearest thing in
 TypeScript. The difference is where the rule lives. In Bynk it's part of the
 type, so every way in applies it: a request body, `Json.decode`, the typed
 client, `Lines.of(…)`, and a record you build in code. The count is also
-checked **before** any element is decoded, so an order with ten thousand
-lines costs a length check, not ten thousand decodes. It's refused with a
+checked **before** any element is decoded. An order with ten thousand lines
+is still parsed as JSON, but it's refused on its count, without checking ten
+thousand lines against `Line`. It's refused with a
 `400` that names the rule and never echoes the value back:
 
 ```json
@@ -83,8 +85,9 @@ lines costs a length check, not ten thousand decodes. It's refused with a
 
 The limit is part of the contract, too. JSON Schema, OpenAPI and the schema
 a model's structured output is held to all write it as `minItems` and
-`maxItems`. Adding a limit to a request counts as a breaking change, and
-adding one to a response doesn't. A limit on a field an agent stores is part
+`maxItems`. When `bynk deploy` compares a context's contract with the one
+its callers were built against, adding a limit to a request counts as a
+breaking change, and adding one to a response doesn't. A limit on a field an agent stores is part
 of its stored-state schema, so changing it warns, as changing a string's
 limit already did. Property tests written with `for all` draw values inside
 the limit.
@@ -161,16 +164,18 @@ service packer from queue("packing") {
 A `Handle` can't be made up. It has no constructor and can't be stored,
 sent or put in an event (`bynk.queue.handle_escapes`), so the only handles a
 handler can name are the ones from the batch it was given. A message that
-couldn't be decoded is settled before the handler runs and isn't in the
-list. If the handler faults instead of answering, Bynk can't tell which
+couldn't be decoded never reaches the handler: as with `on message`, it goes
+to the dead-letter queue instead of being retried, and it isn't in the list. If the handler faults instead of answering, Bynk can't tell which
 messages it finished, so it retries the whole batch. That's the safe way to
 fail, because acknowledging a message that should have been retried would
 lose it. As with any retried work, what the handler does should be safe to
 do twice.
 
-A test addresses the consumer with `packer.batch([...])` and gets back a
-`BatchOutcome`: the positions in the list that were acknowledged, retried
-and skipped.
+A test addresses the consumer with `packer.batch([...])`, passing plain
+messages, which the test wraps as `Queued` for you. It gets back a
+`BatchOutcome`: the positions in the list that were acknowledged, the ones
+that were retried, and the ones skipped because the handler never saw them,
+such as a message that couldn't be decoded.
 
 ```bynk nocheck
 case "only the job the shelf can't fill is retried" {
@@ -262,7 +267,7 @@ The rest of the selection, a sentence or two each.
 
 ## If you're upgrading
 
-This span is short, so here is every breaking change. The Book's
+This span is short, so here is every breaking change. The Reference's
 [Upgrading](https://bynk-lang.org/reference/upgrading/) page has each one in
 full.
 
@@ -351,5 +356,5 @@ this post was adapted from the
 [`actors-and-authorisation`](https://github.com/bynk-lang/showcase/tree/main/actors-and-authorisation)
 projects and checked against 0.902.18 with `bynk check` and `bynk test`,
 rather than quoted from the showcase. For what's planned, see the
-[roadmap](https://bynk-lang.org/project/versioning-and-roadmap/). For now,
-a list can finally say how long it's allowed to be.
+[roadmap](https://bynk-lang.org/project/versioning-and-roadmap/). And a
+list can finally say how long it's allowed to be.
