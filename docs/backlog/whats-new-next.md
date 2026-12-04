@@ -1,7 +1,7 @@
 ---
 slug: whats-new-next
 series: whats-new
-workingTitle: "What's new in Bynk: 0.884 to (the current release)"
+workingTitle: "What's new in Bynk: 0.902 to (the current release)"
 level: building
 showcase:
 tags: [tooling]
@@ -13,7 +13,7 @@ video: none
 
 ## Brief
 
-The second monthly look back, covering the releases after v0.884.8. Write it
+The next look back, covering the releases after v0.902.18. Write it
 up in full once those releases are out: until then this item is a
 placeholder that keeps the series in the queue. The slug becomes
 `whats-new-<last version>`, matching the first post.
@@ -27,7 +27,7 @@ To decide when written up.
 Follow the series' shape (the headline, what changed, if you're upgrading,
 behind the decisions, try it).
 
-Read `unreleased.md` and the release pages after v0.884.8 when writing up.
+Read `unreleased.md` and the release pages after v0.902.18 when writing up.
 
 ## Code to quote
 
