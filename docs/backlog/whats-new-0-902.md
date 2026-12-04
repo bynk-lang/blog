@@ -6,7 +6,7 @@ level: building
 showcase: [queues, actors-and-authorisation]
 tags: [types, validation, security, tooling]
 status: published
-pr:
+pr: https://github.com/bynk-lang/blog/pull/50
 published: 2026-12-04
 video: none
 ---
