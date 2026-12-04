@@ -113,7 +113,10 @@ service checkout {
 }
 ```
 
-`given Events` in the signature says this handler may emit, so a reader can
+`by Caller` says who may call it: only another Bynk context. (Since Bynk
+0.642, every `on call` handler names its caller like this, so the code here
+has been updated since the post was written for 0.639.) `given Events` in
+the signature says this handler may emit, so a reader can
 tell what it touches from its first line. `let _ <- …` runs an effect, waits
 for it to finish and ignores its result. Here, finishing means the event has
 been handed over for delivery, not that anyone has received it. Emitting is

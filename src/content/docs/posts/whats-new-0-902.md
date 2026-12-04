@@ -102,12 +102,18 @@ oversized one is refused without decoding a single byte. The Reference's
 page has the details for both.
 
 This also closes a loop from the last post. An event travels as one queue
-message of at most 127,000 bytes, and the compiler warns
-(`bynk.event.unbounded_payload`) about any event field that could grow past
-that, such as a list of records. Now you can bound the field and the warning
-goes away:
+message of at most 127,000 bytes. The compiler can't know an event's size
+until it runs, but it warns (`bynk.event.unbounded_payload`) about the fields
+large events usually come from: a `Bytes`, or a list, map or set of records,
+with no limit. Now you can give such a field a limit, and the warning goes
+away:
 
 ```bynk nocheck
+type OrderLine = {
+	sku: String where MaxLength(20),
+	quantity: Int,
+}
+
 event OrderPlaced = {
 	orderId: String,
 	customer: String,
@@ -116,6 +122,12 @@ event OrderPlaced = {
 	lines: List[OrderLine] where MaxLength(50),
 }
 ```
+
+The limit caps how many lines there are, not how many bytes they take, and
+a plain `String` such as `customer` doesn't warn at all. So the warning
+points at the likely culprits rather than proving an event fits. Here each
+line is small, with its SKU capped too, so fifty of them fit in one message
+with plenty to spare.
 
 ### A queue consumer that takes the whole batch
 
@@ -187,8 +199,8 @@ The rest of the selection, a sentence or two each.
 ### Types and refinements
 
 - **A record's field rules hold wherever it's built.** A rule written on a
-  field, such as `qty: Int where Positive`, used to be checked only when a
-  record was decoded. Now `Line { qty: 0, … }` is a compile error
+  field, such as `qty: Int where Positive` on a `Restock` record, used to be
+  checked only when a record was decoded. Now `Restock { qty: 0, … }` is a compile error
   (`bynk.refine.literal_violates`), and a value that breaks the rule at run
   time faults the handler where the record is built (v0.897.0).
 - **An event's field rules are checked when it's emitted**, on every target,
