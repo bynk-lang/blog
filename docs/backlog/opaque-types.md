@@ -5,9 +5,9 @@ workingTitle: "A brand the compiler keeps"
 level: first-steps
 showcase: websocket
 tags: [types, getting-started]
-status: ready
+status: published
 pr:
-published:
+published: 2026-12-13
 video: none
 ---
 
