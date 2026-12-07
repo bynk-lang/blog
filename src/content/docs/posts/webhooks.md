@@ -115,9 +115,11 @@ The handler names the actor after `by`, and does nothing about signatures
 itself:
 
 ```bynk
-on POST("/webhooks/payment") (
-	body: Payment
-) -> Effect[HttpResult[String]] by Processor given Crypto, Secrets {
+on POST("/webhooks/payment") (body: Payment)
+	-> Effect[HttpResult[String]]
+	by Processor
+	given Crypto, Secrets
+{
 	let receipt <- receiptFor(body.id)
 	match receipt {
 		None => ServiceUnavailable("receipts are not configured"),

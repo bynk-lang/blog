@@ -60,9 +60,11 @@ provides Forecasts = HttpForecasts given Fetch, Secrets {
 and its one HTTP handler asks only for the forecast and a logger:
 
 ```bynk
-on GET("/forecast/:city") (
-	city: String
-) -> Effect[HttpResult[String]] by Visitor given Forecasts, Logger {
+on GET("/forecast/:city") (city: String)
+	-> Effect[HttpResult[String]]
+	by Visitor
+	given Forecasts, Logger
+{
 ```
 
 With the cursor anywhere in that file, **Bynk: Show Component View** draws
