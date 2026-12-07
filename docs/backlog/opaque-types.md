@@ -6,7 +6,7 @@ level: first-steps
 showcase: websocket
 tags: [types, getting-started]
 status: published
-pr:
+pr: https://github.com/bynk-lang/blog/pull/51
 published: 2026-12-13
 video: none
 ---
