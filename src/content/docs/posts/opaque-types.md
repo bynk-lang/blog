@@ -36,8 +36,8 @@ of the same kind would be interchangeable with it.
 
 The usual fix gives each id a shape of its own. The TypeScript Playground's
 [nominal typing example](https://www.typescriptlang.org/play/typescript/language-extensions/nominal-typing.ts.html)
-shows the pattern: intersect the string with an object type carrying a
-`__brand` property, which it calls a convention.
+shows the pattern: combine the string with `&` ("both at once") and an
+object type carrying a `__brand` property, which it calls a convention.
 
 ```ts
 type UserId = string & { readonly __brand: "UserId" };
@@ -57,8 +57,8 @@ passed either. This is a good pattern, and it earns its popularity:
 - **It costs nothing at run time.** The brand exists only in the type
   checker. A `RoomId` is a plain string in the running program.
 - **The errors are good.** TypeScript says exactly which brand it expected.
-- **It's ordinary TypeScript.** No library is needed, though several (and
-  Effect's `Brand`) package it up.
+- **It's ordinary TypeScript.** No library is needed, though several, such
+  as Effect's `Brand` module, package it up.
 
 Where it stops is the `as` inside `roomId`. The brand is just a claim, and
 `as` makes it anywhere: a test helper that writes `"lobby" as RoomId`, a
@@ -84,7 +84,8 @@ type UserId = opaque String
 Each is a string underneath, but each is its own type: a `RoomId` is not a
 `String`, and not a `UserId`. The difference from a brand is who may make
 one. An opaque value can be constructed only in the unit that defines it, here
-the `chat.room` context:
+the `chat.room` context (a named part of the program that owns its types,
+roughly a module):
 
 - **`RoomId.of(s)`** checks the value and returns a `Result`: `Ok` with a
   `RoomId`, or `Err` with what was wrong. (`RoomId` has no rule to check yet,
@@ -123,7 +124,13 @@ on open(roomId: RoomId) -> Effect[()] by user: Participant {
 }
 ```
 
-Swap the two ids, and the program doesn't compile:
+(`Effect[()]` marks a handler that does work and returns nothing,
+`by user: Participant` says only a signed-in participant may connect and
+names them `user`, and `let _ <-` waits for each step and ignores its
+result.)
+
+Pass the user's id where the room's belongs, and the program doesn't
+compile:
 
 ```bynk nocheck
 let _ <- Room(user.identity).join(user.identity, connection)
@@ -191,15 +198,22 @@ its context, and a constructor object beside it. The `as` is still there. The
 difference is that only the compiler writes it, and Bynk code can only reach
 it from the unit that owns the type.
 
-The `unsafe` member is exported, so hand-written TypeScript that imports the
-generated module could call it: the confinement is enforced in Bynk source,
-not in the emitted JavaScript. That's deliberate, and narrower than it once
-was. Bynk's decision record
+That also means the confinement holds in Bynk source, not in the emitted
+TypeScript. To hand-written TypeScript that imports the generated module, a
+`RoomId` is an ordinary brand: it can call the exported `unsafe`, or write
+`"lobby" as RoomId`, exactly as in the first section. Bynk keeps the brand
+for Bynk code; it can't take `as` away from TypeScript.
+
+Bynk's decision record
 [0182](https://github.com/bynk-lang/bynk/blob/main/design/decisions/0182-refined-no-user-unsafe.md)
-removed `.unsafe` from refined types altogether, in source and in the
-emitted TypeScript, so no code can mint a refined value without its rule
-being checked. Opaque types keep theirs, because their owner needs a way to
-make a value from a representation nobody else can see.
+narrowed the generated surface for refined types. Bynk source had refused
+`.unsafe` on a refined type since v0.62; 0182 stopped the emitted TypeScript
+exporting one too, so no Bynk code and no generated constructor makes a
+refined value without checking its rule. Opaque types keep `unsafe`, and the
+record gives the reason: an opaque type hides its representation from other
+contexts, so its owner needs a constructor that works on that
+representation directly, while a refined type's base is always
+constructible through its checking `.of`.
 
 ## What you give up
 
@@ -209,13 +223,14 @@ make a value from a representation nobody else can see.
 - **No literal shortcut, even in tests.** `Room("lobby")` doesn't compile;
   you write `RoomId.unsafe("lobby")`, inside the defining unit's tests, or
   get a value from somewhere that made one.
-- **No ordering for free.** An opaque type isn't `Ord` outside its defining
-  unit unless it says `derives Ord`, so another context can't sort by it
-  without the owner's say-so.
+- **No ordering for free.** An opaque type isn't `Ord` (comparable with `<`,
+  so sortable) outside its defining unit unless it says `derives Ord`, so
+  another context can't sort by it without the owner's say-so.
 - **A string by any other name.** As with a brand, an opaque type with no
   rule only separates values; it checks nothing about them.
 - **The brand only holds in Bynk.** TypeScript that imports the generated
-  code can still call `unsafe`, as above.
+  code sees an ordinary brand, so it can call `unsafe`, or write `as RoomId`,
+  as before.
 
 ## Try it
 
