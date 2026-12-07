@@ -89,23 +89,22 @@ In the order they should be drafted. Order is the only priority: to change
 it, move a line. Keep the series mixed, as [the schedule](../series/README.md#schedule)
 asks, and remove an item's line once it's published.
 
-1. [opaque-types](opaque-types.md): Coming from TypeScript
-2. [turn-up-2](turn-up-2.md): Build it with Bynk
-3. [queues](queues.md): Inside the showcase
-4. [turn-up-3](turn-up-3.md): Build it with Bynk
-5. [no-unsafe](no-unsafe.md): Behind the decision
-6. [turn-up-4](turn-up-4.md): Build it with Bynk
-7. [promise-all](promise-all.md): The problem with…
-8. [turn-up-5](turn-up-5.md): Build it with Bynk
-9. [sequence-diagrams](sequence-diagrams.md): A closer look
-10. [turn-up-6](turn-up-6.md): Build it with Bynk
-11. [agents](agents.md): Coming from TypeScript
-12. [actors](actors.md): Inside the showcase
-13. [time](time.md): The problem with…
-14. [turn-up-7](turn-up-7.md): Build it with Bynk
-15. [portability](portability.md): Behind the decision
-16. [turn-up-8](turn-up-8.md): Build it with Bynk
-17. [whats-new-next](whats-new-next.md): What's new in Bynk
-18. [sql](sql.md): The problem with…
-19. [turn-up-9](turn-up-9.md): Build it with Bynk
-20. [websocket](websocket.md): Inside the showcase
+1. [turn-up-2](turn-up-2.md): Build it with Bynk
+2. [queues](queues.md): Inside the showcase
+3. [turn-up-3](turn-up-3.md): Build it with Bynk
+4. [no-unsafe](no-unsafe.md): Behind the decision
+5. [turn-up-4](turn-up-4.md): Build it with Bynk
+6. [promise-all](promise-all.md): The problem with…
+7. [turn-up-5](turn-up-5.md): Build it with Bynk
+8. [sequence-diagrams](sequence-diagrams.md): A closer look
+9. [turn-up-6](turn-up-6.md): Build it with Bynk
+10. [agents](agents.md): Coming from TypeScript
+11. [actors](actors.md): Inside the showcase
+12. [time](time.md): The problem with…
+13. [turn-up-7](turn-up-7.md): Build it with Bynk
+14. [portability](portability.md): Behind the decision
+15. [turn-up-8](turn-up-8.md): Build it with Bynk
+16. [whats-new-next](whats-new-next.md): What's new in Bynk
+17. [sql](sql.md): The problem with…
+18. [turn-up-9](turn-up-9.md): Build it with Bynk
+19. [websocket](websocket.md): Inside the showcase

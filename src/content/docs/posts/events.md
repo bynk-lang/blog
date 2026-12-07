@@ -92,12 +92,11 @@ refuses an empty one, and only announces an order it accepted:
 
 ```bynk
 service checkout {
-	on call(
-		orderId: String,
-		customer: String,
-		region: Region,
-		totalPence: Int
-	) -> Effect[Result[(), String]] by Caller given Events {
+	on call(orderId: String, customer: String, region: Region, totalPence: Int)
+		-> Effect[Result[(), String]]
+		by Caller
+		given Events
+	{
 		if totalPence <= 0 {
 			Err("an order must cost something")
 		} else {
