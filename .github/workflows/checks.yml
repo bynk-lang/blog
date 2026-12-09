@@ -30,7 +30,7 @@ jobs:
         with:
           persist-credentials: false
       # Astro 7 floors Node at 22.12; the docs site builds on 24.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
         with:
           node-version: "24"
           cache: npm
@@ -95,7 +95,7 @@ jobs:
           repository: bynk-lang/turn-up
           path: .turn-up
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
         with:
           node-version: "24"
       # The script has no dependencies, so no `npm ci`.
@@ -113,7 +113,7 @@ jobs:
         with:
           persist-credentials: false
       # Node 22.18+ runs the TypeScript tests directly (type stripping).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
         with:
           node-version: "24"
           cache: npm
