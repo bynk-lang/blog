@@ -11,9 +11,10 @@ showcase: queues
 bynkVersion: 0.909.1
 ---
 
-When a web service answers `202 Accepted`, it's making a promise: the work
-isn't done yet, but it will be. The customer closes the tab, and the service
-does the slow part later, from a queue.
+When a web service answers `202 Accepted`, the customer hears a promise: the
+work isn't done yet, but it's in hand. (HTTP itself calls 202 "intentionally
+noncommittal", so the promise is the service's to keep.) The customer closes
+the tab, and the service does the slow part later, from a queue.
 
 That promise is only as good as two things. The work has to be on the queue
 before the answer goes out, and whatever takes it off the queue has to know
@@ -97,7 +98,10 @@ type PackJob = {
 
 Why loosen the type on the way in? Because a queue isn't an HTTP boundary.
 At `POST /orders`, a bad order is refused with a `400` and the customer can
-fix it. A message on a queue has no one to answer to. If `PackJob` carried
+fix it. A message on a queue has no one to answer to, and the route isn't
+the only possible sender: as we'll see, the consumer accepts messages from
+any producer on the Cloudflare account, including an older version of this
+one still running mid-deploy. If `PackJob` carried
 refined fields, a job with a bad SKU would fail to decode before the
 consumer's handler ever saw it. At this version that never loops (the
 generated entry doesn't retry a body that can't be decoded; it drops it as a
@@ -115,7 +119,7 @@ capability Packing = Queue @name("packing")
 ```
 
 and the route names it in `given`, Bynk's list of the effects a handler may
-use:
+use (`by Visitor` says anyone may call it over HTTP):
 
 ```bynk
 on POST("/orders") (body: Order)
@@ -138,8 +142,10 @@ job is on the queue does the route answer `Accepted`. If the send fails, the
 handler fails, and the customer gets an error instead of a promise nobody
 will keep.
 
-`do Logger.info(…).detach()` doesn't wait. `detach` hands a running effect to
-the runtime and carries on, so the effect may finish after the response has
+`do Logger.info(…).detach()` doesn't wait. (`do x` is the short way to
+write `let _ <- x`; it's `.detach()` that stops it waiting.) `detach` hands a
+running effect to the runtime and carries on (on Workers, through
+`ctx.waitUntil`), so the effect may finish after the response has
 gone. Nothing depends on the log line, so there's no reason to hold the
 answer for it. And if a detached effect fails, it isn't lost: the runtime
 reports the failure itself, since there's no caller left to hand it to.
@@ -181,7 +187,10 @@ on message(job: PackJob) -> Effect[QueueResult] by Producer given Logger {
 (`by Producer` says who may send to this queue: here, any producer on the
 Cloudflare account.)
 
-A valid job asks its `Shelf` for the stock:
+A well-formed SKU then goes through the same check for the quantity, a
+nested `match` on `Quantity.of(job.quantity)`, and a job asking for 0 or 500
+of something is dropped the same way. A job that passes both asks its
+`Shelf` for the stock:
 
 ```bynk
 Ok(quantity) => {
@@ -196,7 +205,7 @@ Ok(quantity) => {
 ```
 
 This is where the verdict earns its place. It isn't a success or failure
-flag. A job for a SKU that doesn't exist *failed*, but it's `Ack`ed, because
+flag. A job whose SKU isn't even well formed *failed*, but it's `Ack`ed, because
 retrying it can never help: it would only use up the retry limit and then be
 deleted anyway. A job that's short of stock hasn't failed at all, but it's
 retried, because a restock might arrive before the next delivery. The
@@ -210,6 +219,18 @@ consumer has a dead-letter queue. And when a consumer throws, the whole batch
 of messages it was handed is retried, unless each message was acknowledged
 or retried on its own. Bynk's generated entry settles every message from its
 verdict, one by one, so one bad job doesn't drag its neighbours round again.
+If the handler itself fails before reaching a verdict (say the `Shelf` call
+faults), the entry reports the fault and retries that one message, and the
+rest of the batch is settled as usual.
+
+Two limits are worth naming. "Well formed" isn't "exists": a SKU such as
+`ZZZ-999` passes `Sku.of`, finds an empty shelf, and is retried until the
+limit deletes it, which is one more reason to want the dead-letter queue
+below. And at least once means a job can be packed twice: if `take`
+succeeds but the acknowledgement is lost, the redelivery takes the stock
+again. The showcase accepts that to stay small. A real packer would carry an
+order id on the job and claim it before taking stock, as
+[*The order that arrived twice*](../idempotency/) does for HTTP retries.
 
 ## The tests
 
