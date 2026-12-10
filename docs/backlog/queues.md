@@ -6,7 +6,7 @@ level: building
 showcase: queues
 tags: [concurrency, http, testing]
 status: published
-pr:
+pr: https://github.com/bynk-lang/blog/pull/55
 published: 2026-12-16
 video: none
 ---
