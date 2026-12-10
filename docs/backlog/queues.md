@@ -5,9 +5,9 @@ workingTitle: "Take the order now, pack it later"
 level: building
 showcase: queues
 tags: [concurrency, http, testing]
-status: ready
+status: published
 pr:
-published:
+published: 2026-12-16
 video: none
 ---
 

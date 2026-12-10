@@ -53,6 +53,7 @@ some content.
 | 5 Dec 2026 | Where should the rule live? | Build it with Bynk | 3 days |
 | 8 Dec 2026 | The order that arrived twice | The problem with… | 3 days |
 | 13 Dec 2026 | A brand the compiler keeps | Coming from TypeScript | 5 days |
+| 16 Dec 2026 | Accepted is a promise | Inside the showcase | 3 days |
 
 The next post is due three, five or seven days after the last one in the
 table above. Add each post to the table when it's published.
