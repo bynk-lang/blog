@@ -108,7 +108,12 @@ export default defineConfig({
       // repository is in the footer of bynk-lang.org. starlight-blog adds an
       // RSS link here too; the theme's header leaves it out, and the home page
       // links the feed instead.
-      social: [{ icon: "github", label: "Blog source on GitHub", href: "https://github.com/bynk-lang/blog" }],
+      //
+      // The Bluesky link is the blog's own account (src/lib/bluesky.ts).
+      social: [
+        { icon: "github", label: "Blog source on GitHub", href: "https://github.com/bynk-lang/blog" },
+        { icon: "blueSky", label: "The Bynk Blog on Bluesky", href: "https://bsky.app/profile/bynk-lang.bsky.social" },
+      ],
     }),
   ],
 });

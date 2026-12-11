@@ -5,8 +5,11 @@
 // the series' own previous and next posts, which replace the plugin's
 // date-ordered links (hidden in blog.css when SeriesNav is present). A post
 // with a `video` links to it first, after the date and author (PostVideo).
+// Every post ends with links to share it on Bluesky and follow the blog there
+// (PostShare).
 import Default from "@astrojs/starlight/components/MarkdownContent.astro";
 import BlogMarkdownContent from "starlight-blog/components/MarkdownContent.astro";
+import PostShare from "./PostShare.astro";
 import PostVideo from "./PostVideo.astro";
 import SeriesNav from "./SeriesNav.astro";
 
@@ -19,6 +22,7 @@ const isPost = entry.id.startsWith("posts/") && entry.data.date !== undefined;
     <BlogMarkdownContent>
       {entry.data.video && <PostVideo id={entry.data.video} />}
       <slot />
+      <PostShare />
       <SeriesNav />
     </BlogMarkdownContent>
   ) : (

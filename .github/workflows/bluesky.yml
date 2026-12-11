@@ -1,0 +1,61 @@
+# Post each new blog post to the blog's Bluesky account, @bynk-lang.bsky.social,
+# as a link card with the post's social preview image
+# (scripts/post-to-bluesky.mjs; README.md, "Posting to Bluesky").
+#
+# It runs each morning, after the daily deploy (deploy.yml, 05:17 UTC) has
+# published any post dated today, and posts each post dated in the last two
+# days whose page is live and that the account hasn't already linked to. So a
+# scheduled post goes out on the morning of its date, a post merged later in
+# the day goes out the next morning, and nothing goes out twice.
+#
+# Until the BLUESKY_APP_PASSWORD secret is set, every run is a dry run: it says
+# what it would post, and posts nothing.
+name: Bluesky
+
+on:
+  # Every day at 08:30 UTC (08:30 GMT, 09:30 BST), when more of the blog's
+  # readers are about than at deploy time. GitHub runs a schedule on the
+  # default branch only, and may start it a little late.
+  schedule:
+    - cron: "30 8 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Say what would be posted, and post nothing"
+        type: boolean
+        default: true
+      post_slug:
+        description: "Post this post only (its file name without .md), whatever its date"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+# One run at a time, so two runs can't both post the same post.
+concurrency:
+  group: bluesky
+  cancel-in-progress: false
+
+jobs:
+  post:
+    name: Post new posts to Bluesky
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
+        with:
+          node-version: "24"
+      # The script needs no packages, so there's no npm ci.
+      - name: Post
+        env:
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          BLOG_SITE: ${{ vars.BLOG_SITE }}
+          BLOG_BASE: ${{ vars.BLOG_BASE }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          POST_SLUG: ${{ inputs.post_slug }}
+        run: node scripts/post-to-bluesky.mjs
