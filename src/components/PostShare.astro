@@ -1,0 +1,28 @@
+---
+// The end of a post: a link that shares it on Bluesky, and one to follow the
+// blog's account there. Rendered by MarkdownContent.astro, before the series'
+// previous and next posts.
+//
+// Sharing opens Bluesky's own compose page (bsky.app/intent/compose) with the
+// post's title and address filled in, so the page loads nothing from Bluesky
+// and sets no cookies; Bluesky turns the address into a card from the post's
+// social preview image (src/routeData.ts).
+//
+// The account is also in the header's social links (astro.config.mjs), and
+// .github/workflows/bluesky.yml posts each new post to it.
+import { Icon } from "@astrojs/starlight/components";
+import { BLUESKY_HANDLE, blueskyProfile } from "../lib/bluesky";
+
+const { entry } = Astro.locals.starlightRoute;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const text = `${entry.data.title} ${url}`;
+const share = `https://bsky.app/intent/compose?text=${encodeURIComponent(text)}`;
+---
+
+<p class="post-share not-content" data-pagefind-ignore>
+  <a href={share}>
+    <Icon name="blueSky" size="1rem" />
+    Share on Bluesky
+  </a>
+  <a href={blueskyProfile} rel="me">Follow @{BLUESKY_HANDLE}</a>
+</p>

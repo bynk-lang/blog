@@ -108,6 +108,33 @@ Every URL sits under `/blog/`. To serve the blog from a subdomain instead, set
 the `BLOG_SITE` and `BLOG_BASE` repository variables (for example
 `https://blog.bynk-lang.org` and `/`) and drop the proxy.
 
+## Posting to Bluesky
+
+Every post ends with a **Share on Bluesky** link, which opens Bluesky's compose
+page with the post's title and address, and a link to follow
+[@bynk-lang.bsky.social](https://bsky.app/profile/bynk-lang.bsky.social). The
+header links the account too.
+
+[`bluesky.yml`](.github/workflows/bluesky.yml) posts each new post to that
+account, every morning at 08:30 UTC, after the daily deploy. It runs
+[`scripts/post-to-bluesky.mjs`](scripts/post-to-bluesky.mjs), which posts each
+post dated today or in the two days before whose page is live, as a link card with the
+post's social preview image. Before posting, it reads the account's recent
+posts and skips any post one of them already links to, so a post never goes out
+twice, and sharing one by hand first is fine.
+
+To turn it on, create an app password for the account (Bluesky: Settings →
+Privacy and security → App passwords; it needs no access to direct messages),
+and add it to this repository as the Actions secret `BLUESKY_APP_PASSWORD`.
+Until it exists, every run is a dry run that says what it would post. If the
+account's handle changes, change it in
+[`src/lib/bluesky.ts`](src/lib/bluesky.ts): the links and the workflow both
+read it from there.
+
+To try it, run the workflow by hand (Actions → Bluesky → Run workflow): with
+**dry run** ticked it posts nothing. Give **post slug** (a post's file name
+without `.md`) to post one older post that the schedule would skip.
+
 ## Licence
 
 The posts (`src/content/docs/`) and the guides (`docs/`) are licensed under
