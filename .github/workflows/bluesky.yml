@@ -3,10 +3,11 @@
 # (scripts/post-to-bluesky.mjs; README.md, "Posting to Bluesky").
 #
 # It runs each morning, after the daily deploy (deploy.yml, 05:17 UTC) has
-# published any post dated today, and posts each post dated in the last two
-# days whose page is live and that the account hasn't already linked to. So a
-# scheduled post goes out on the morning of its date, a post merged later in
-# the day goes out the next morning, and nothing goes out twice.
+# published any post dated today, and posts each post dated today or in the two
+# days before whose page is live and that the account hasn't already linked
+# to. So a scheduled post goes out on the morning of its date, a post merged
+# later in the day goes out the next morning (or the one after, if a run is
+# missed), and nothing goes out twice.
 #
 # Until the BLUESKY_APP_PASSWORD secret is set, every run is a dry run: it says
 # what it would post, and posts nothing.
@@ -52,7 +53,6 @@ jobs:
       # The script needs no packages, so there's no npm ci.
       - name: Post
         env:
-          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           BLOG_SITE: ${{ vars.BLOG_SITE }}
           BLOG_BASE: ${{ vars.BLOG_BASE }}

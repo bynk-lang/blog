@@ -6,6 +6,8 @@ import starlightBlog from "starlight-blog";
 // design-system colours and type, the wordmark, the cross-site header, and the
 // Bynk grammar and code themes.
 import bynkSiteTheme from "@bynk-lang/site-theme";
+// The blog's Bluesky account, shared with the posts' links and the workflow
+import { blueskyProfile } from "./src/lib/bluesky.ts";
 
 // The blog is built to live under a path on the main site, bynk-lang.org/blog,
 // so every page, asset and the search index sit under `base`. Both values can
@@ -109,10 +111,10 @@ export default defineConfig({
       // RSS link here too; the theme's header leaves it out, and the home page
       // links the feed instead.
       //
-      // The Bluesky link is the blog's own account (src/lib/bluesky.ts).
+      // The Bluesky link is the blog's own account.
       social: [
         { icon: "github", label: "Blog source on GitHub", href: "https://github.com/bynk-lang/blog" },
-        { icon: "blueSky", label: "The Bynk Blog on Bluesky", href: "https://bsky.app/profile/bynk-lang.bsky.social" },
+        { icon: "blueSky", label: "The Bynk Blog on Bluesky", href: blueskyProfile },
       ],
     }),
   ],

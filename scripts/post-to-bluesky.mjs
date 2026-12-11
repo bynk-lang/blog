@@ -3,7 +3,8 @@
 // link card with the post's social preview image. Run by
 // .github/workflows/bluesky.yml; see README.md, "Posting to Bluesky".
 //
-// A post is new when its date has come and is no more than WINDOW_DAYS old.
+// A post is new when its date has come and is today or one of the WINDOW_DAYS
+// days before (whole days: posts are dated midnight UTC).
 // Its page must also be live on the site: the daily deploy publishes a
 // scheduled post on its date (.github/workflows/deploy.yml), so a post whose
 // deploy hasn't run yet waits for the next run. The window stops the first run
@@ -14,19 +15,21 @@
 // safe to run as often as you like, and to post a post by hand first.
 //
 // Environment:
-//   BLUESKY_HANDLE        the account (default bynk-lang.bsky.social)
 //   BLUESKY_APP_PASSWORD  an app password for it; without one, a dry run
 //   BLUESKY_SERVICE       its PDS (default https://bsky.social)
 //   BLOG_SITE, BLOG_BASE  where the blog is served, as for the build
-//   WINDOW_DAYS           how old a post may be and still be new (default 2)
+//   WINDOW_DAYS           how many days before today a post may be dated and
+//                         still be new (default 2)
 //   DRY_RUN               any value but "" or "false": say what would be
 //                         posted, and post nothing
 //   POST_SLUG             post this post only (its file name without .md),
 //                         whatever its date, unless it's already posted
 import { readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
+// The account's handle, shared with the site's links to it. Node 24 runs
+// TypeScript with no types to strip, so it can import this file as it is.
+import { BLUESKY_HANDLE } from "../src/lib/bluesky.ts";
 
-const handle = process.env.BLUESKY_HANDLE || "bynk-lang.bsky.social";
+const handle = BLUESKY_HANDLE;
 const password = process.env.BLUESKY_APP_PASSWORD || "";
 const service = process.env.BLUESKY_SERVICE || "https://bsky.social";
 const site = process.env.BLOG_SITE || "https://bynk-lang.org";
@@ -193,10 +196,10 @@ async function main() {
   const all = await posts();
   const candidates = only
     ? all.filter((p) => p.slug === only)
-    : all.filter((p) => p.date.getTime() <= now && now - p.date.getTime() <= windowDays * DAY);
+    : all.filter((p) => p.date.getTime() <= now && now - p.date.getTime() < (windowDays + 1) * DAY);
   if (only && candidates.length === 0) throw new Error(`No published post called ${only}.`);
   if (candidates.length === 0) {
-    console.log(`No posts dated in the last ${windowDays} days: nothing to post.`);
+    console.log(`No posts dated today or in the ${windowDays} days before: nothing to post.`);
     return;
   }
 
@@ -219,6 +222,8 @@ async function main() {
     }
     const html = await livePage(post.url);
     if (!html) {
+      // Run by hand for one post, say so loudly rather than finish green.
+      if (only) throw new Error(`${post.url} isn't live, so nothing was posted.`);
       warn(`${post.url} isn't live yet, so it waits for the next run.`);
       continue;
     }
@@ -241,12 +246,18 @@ async function main() {
       const response = await fetch(image);
       if (response.ok) {
         const bytes = await response.arrayBuffer();
-        const blob = await xrpc("com.atproto.repo.uploadBlob", {
-          token,
-          body: bytes,
-          contentType: response.headers.get("content-type") ?? "image/png",
-        });
-        thumb = blob.blob;
+        // Bluesky refuses a card image over 1,000,000 bytes, and with it the
+        // whole post, so a larger one is left off instead.
+        if (bytes.byteLength > 1_000_000) {
+          warn(`The card image ${image} is over Bluesky's 1 MB limit; posting without it.`);
+        } else {
+          const blob = await xrpc("com.atproto.repo.uploadBlob", {
+            token,
+            body: bytes,
+            contentType: response.headers.get("content-type") ?? "image/png",
+          });
+          thumb = blob.blob;
+        }
       } else {
         warn(`Couldn't fetch the card image ${image} (${response.status}); posting without it.`);
       }
