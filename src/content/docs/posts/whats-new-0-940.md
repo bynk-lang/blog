@@ -1,7 +1,7 @@
 ---
 title: "Before everyone sees it"
 description: "Bynk 0.903 to 0.940: gradual deployments that send a share of traffic to a new build, tests that start from an agent's old stored state, and how to upgrade."
-date: 2026-12-14
+date: 2026-12-12
 authors: matthew
 tags: [deployment, testing, agents, tooling]
 excerpt: "191 versions in eight days: a new build for one request in ten, a test that proves a migration against last month's data, and a checklist for upgrading."
@@ -13,7 +13,7 @@ bynkVersion: 0.940.0
 
 The last *What's new*, [Lists that know their limits](../whats-new-0-902/),
 covered 58 versions in two days. This one covers more than three times as
-many. Bynk 0.940.0, released on Saturday, covers **v0.903.0 to v0.940.0**:
+many. Bynk 0.940.0, released today, covers **v0.903.0 to v0.940.0**:
 191 versions, shipped in five releases over eight days. The
 [release pages](https://bynk-lang.org/reference/releases/v0-940-0/) list
 every one, and this post picks out the ones you'd notice.
@@ -350,8 +350,8 @@ read the [Upgrading](https://bynk-lang.org/reference/upgrading/) entries
 between your version and this one. Run the `bynk.list` fixes before you move,
 and let `bynk check --fix` make the rest of the changes it can.
 
-The [showcase](https://github.com/bynk-lang/showcase) moved to 0.940.0 on
-Saturday, so the `actors-and-authorisation` and `queues` code above is quoted
+The [showcase](https://github.com/bynk-lang/showcase) moved to 0.940.0
+this afternoon, so the `actors-and-authorisation` and `queues` code above is quoted
 from it and checked on every release. No showcase project has a migration
 step yet, so the help desk's version 2 is adapted from
 [`agent-state-machine`](https://github.com/bynk-lang/showcase/tree/main/agent-state-machine)

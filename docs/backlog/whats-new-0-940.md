@@ -7,7 +7,7 @@ showcase: [agent-state-machine, actors-and-authorisation, queues]
 tags: [deployment, testing, agents, tooling]
 status: published
 pr: https://github.com/bynk-lang/blog/pull/57
-published: 2026-12-14
+published: 2026-12-12
 video: none
 ---
 
