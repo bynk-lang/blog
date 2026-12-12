@@ -4,7 +4,7 @@ description: "Bynk 0.903 to 0.940: gradual deployments that send a share of traf
 date: 2026-12-12
 authors: matthew
 tags: [deployment, testing, agents, tooling]
-excerpt: "191 versions in eight days: a new build for one request in ten, a test that proves a migration against last month's data, and a checklist for upgrading."
+excerpt: "191 versions in eight days: a new build for one request in ten, a test that proves a migration against an older build's records, and a checklist for upgrading."
 series: whats-new
 level: building
 showcase: [agent-state-machine, actors-and-authorisation, queues]
@@ -24,8 +24,8 @@ the version number, so everything here applies to it too.
 
 Two of the changes belong together. Both are about the moment a change
 meets real users and real data: trying a new build on a share of the
-traffic before all of it, and proving that the data an older build stored
-still loads before the new build ever reads it.
+traffic before all of it, and proving that records in an older build's
+shape still load before the new build ever reads one.
 
 ## The headline
 
@@ -51,9 +51,9 @@ bynk deploy --percentage 50             # send it more, without uploading again
 bynk deploy --promote                   # the candidate becomes the only version
 ```
 
-The first `--percentage` run uploads the build without making it live,
-records it in `bynk.deploy.lock`, routes the share to it and reads the
-account back to confirm. A second run with another number only moves the
+The first `--percentage` run uploads the build to Cloudflare as a new
+version, records it in `bynk.deploy.lock`, then deploys it to the share you
+asked for and reads the account back to confirm. A second run with another number only moves the
 share. `--promote` uploads nothing: the candidate is already on the account,
 so it simply takes all the traffic. And `bynk revert` puts the stable back at
 100% (v0.918.10).
@@ -73,9 +73,11 @@ open some instances run the old code and some the new. That's only safe if
 both builds store state the same way. Bynk refuses the risky cases before anything is uploaded, `--dry-run` included, with a code
 that says why:
 
-- **An agent whose stored shape changed** can't be split
-  (`bynk.split.agent_schema`, `bynk.split.agent_surface_changed`). Make that
-  change with an ordinary deploy, and split the next one.
+- **An agent whose surface changed** can't be split: what it stores, its
+  `migrate` steps, or its handlers' names and signatures
+  (`bynk.split.agent_schema`, `bynk.split.agent_surface_changed`). A change
+  inside a handler's body is fine. Make the other kind with an ordinary
+  deploy, and split the next one.
 - **A queue consumer, an event publisher or subscriber, an email handler or
   static assets** can't be split yet (`bynk.split.unsupported_surface`). The
   section below on the decision explains why that list is closed.
@@ -91,7 +93,7 @@ Book's [Roll out a release gradually](https://bynk-lang.org/book/guides/projects
 guide has a worked example, and the share the callee ends up with, which is
 more than you'd guess.
 
-### A test that starts from last month's data
+### A test that starts from an older build's records
 
 An agent's stored state outlives the code that wrote it. When you change
 what an agent stores, Bynk asks for a **migration step**: a `migrate from N`
@@ -104,10 +106,13 @@ Since v0.914.0, a test can, with `seed`. Here is the help desk from the
 [`agent-state-machine`](https://github.com/bynk-lang/showcase/tree/main/agent-state-machine)
 showcase project, changed so that a ticket remembers every engineer who has
 worked on it, not just one. Version 1 stored `assignee`. The new version
-stores `assignees`, and its migration step carries the old value across:
+stores `assignees`, and its migration step carries the old value across.
+`TicketV1` names only the fields of version 1 that the step reads, and the
+build checks it against what version 1 really stored. `status` and
+`reopens` didn't change, so they're carried over as they are:
 
 ```bynk nocheck
---- The shape version 1 stored, before a ticket remembered every engineer.
+--- The field of version 1 that the migration step reads.
 type TicketV1 = {
 	assignee: Option[Engineer],
 }
@@ -144,7 +149,12 @@ case "a version-1 ticket keeps its engineer" {
 }
 ```
 
-`seed` only writes the record. The call loads it the way a deployed instance
+`seed` writes the record as it's stored, so its values are plain: the key
+is `"t-old"` and the engineer is `"ada"`. A call takes the agent's real
+types, `TicketId` and `Engineer`, which a test makes with `Val[T](…)`, a
+value of `T` checked against its rule when the test compiles.
+
+`seed` only writes the record. The call then loads it the way a deployed instance
 would, through the version check and the `migrate from 1` step, so the test
 adds no second way of loading state. If the step dropped the engineer, the
 case would fail with `actual: [] == ["ada"]`. The record is checked against
@@ -257,7 +267,8 @@ in full.
   ```
 
   It added a test for the case the choice rules out, a token whose claim is
-  the string `"true"` rather than the boolean:
+  the string `"true"` rather than the boolean. `TokenClaims.of` takes each
+  claim as a `"name: value"` line, and every line is a string claim:
 
   ```bynk
   case "a moderator claim that is the string true is forbidden" {
@@ -272,9 +283,10 @@ in full.
 - **The `bynk.list`, `bynk.map`, `bynk.set` and `bynk.string` commons are
   removed** (v0.929.0). Their functions are methods now: `xs.reverse()`, not
   `reverse(xs)`. **Run the fixes before you upgrade**, because they don't
-  exist on 0.940.0: `bynk check --fix=bynk.list.deprecated_function` on your
-  current release, and the same for `map`, `set` and `string`. Then delete
-  the `uses` lines.
+  exist on 0.940.0: `bynk check --fix=bynk.list.deprecated_function` on a
+  release that still has the commons (v0.928 at the latest), and the same
+  for `map`, `set` and `string`. Then delete the `uses` lines. The
+  Upgrading page has the details.
 - **`Secret.of` with a literal is refused** outside a test, even through a
   `let` (`bynk.secret.literal_in_source`, v0.928.0, v0.932.0). Read a
   credential with `Secrets.get`. `Secret.of` is now for one the program
@@ -288,8 +300,10 @@ in full.
   v0.920.3). A property that only restates a type's rule, such as
   `expect q >= 1 && q <= 1000` over `InRange(1, 1000)`, no longer compiles
   (v0.923.0).
-- **`stub` refuses a seam it can't reach** at `unit`, with
-  `bynk.stub.not_a_seam`. It used to be accepted and silently do nothing
+- **`stub` refuses a seam it can't reach.** A seam is a capability a test
+  can replace with a stub. At the `unit` tier, where tests run in process
+  without Workers, a stub of a capability the context doesn't declare or
+  name in `consumes` is `bynk.stub.not_a_seam`. It used to be accepted and silently do nothing
   (v0.922.0).
 - **A tool that reads `bynk test --format json`** sees values in Bynk syntax
   in `actual` (v0.921.1), and one that reads `bynk tail --format json` sees
@@ -316,8 +330,10 @@ an agent, two builds on one set of stored instances. Live probes on a
 scratch Cloudflare account showed what happens. An agent instance is pinned
 to one version. A cron runs once per firing, on one version or the other. A
 queue's messages are taken by both. And when one Worker calls another,
-nobody can say which version of the callee answers: all four pairings
-happen. Some of that is clearly safe, and some of it wasn't understood
+nothing on the call says which version of the callee answers: all four
+pairings happen. (Pinning a split caller to its callee's candidate, above,
+came later, in v0.925.2, and covers only the pairs a contract change makes
+unsafe.) Some of that is clearly safe, and some of it wasn't understood
 yet.
 
 **The options.** The cautious one was to refuse every Worker that hosts an
@@ -325,7 +341,8 @@ agent, and every cron. That would have shipped sooner, and been useless to
 a project in which every context hosts an agent. The
 other was to allow exactly what the probes and the platform's documentation
 showed to be safe: HTTP routes, `on call` services, the storage bindings,
-agents whose stored shape and handlers are unchanged, and crons whose
+agents whose surface (what they store, their `migrate` steps and their
+handlers' signatures) is unchanged, and crons whose
 schedule is unchanged (with a warning, since both versions run scheduled
 work). Everything else would be refused, by name.
 
@@ -347,7 +364,8 @@ its own live check.
 The Book's [Install](https://bynk-lang.org/book/introduction/install/) page
 has the release binaries and how to check them; the tag is `v0.940.0`. Then
 read the [Upgrading](https://bynk-lang.org/reference/upgrading/) entries
-between your version and this one. Run the `bynk.list` fixes before you move,
+between your version and this one. Run the fixes for `bynk.list`, `bynk.map`,
+`bynk.set` and `bynk.string` before you move,
 and let `bynk check --fix` make the rest of the changes it can.
 
 The [showcase](https://github.com/bynk-lang/showcase) moved to 0.940.0
