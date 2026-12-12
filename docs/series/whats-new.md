@@ -67,3 +67,4 @@ and a link to it is enough.
 |---|---|---|
 | 1 | From 0.639.1, the version the first posts were written against, to whatever is current when it's written | Read the release rows since 0.639.1 and pick what a developer would notice. Published as [whats-new-0-884](../backlog/whats-new-0-884.md), covering v0.639.2 to v0.884.8 |
 | 2 | From v0.884.9 to v0.902.18 (released 4 December 2026) | Published as [whats-new-0-902](../backlog/whats-new-0-902.md), on the release day |
+| 3 | From v0.903.0 to v0.940.0 (released 12 December 2026) | Published as [whats-new-0-940](../backlog/whats-new-0-940.md), on 14 December |
