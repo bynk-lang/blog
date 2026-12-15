@@ -76,6 +76,11 @@ a reckless user could bypass the smart constructor", as the Haskell wiki puts
 it. In both, the module that owns the type keeps a way round the check, and
 nobody else does.
 
+The review also offered a fallback: keep the door, but have the build list
+every place `.unsafe` is used, so a reviewer can audit them. The record
+rejects it as orthogonal, worth having for auditing opaque `.unsafe` but with
+"no refined `.unsafe` sites to summarise".
+
 **Remove it.** No unchecked door at all: every refined value comes through a
 check.
 
@@ -109,7 +114,7 @@ convention, from an earlier record (0014), said bindings shouldn't.
 **And the documentation described a door that didn't exist.** The spec and
 the guides talked about refined `.unsafe` as if Bynk code could use it.
 
-So the review's premise, that any code anywhere could write `Age.unsafe(-5)`,
+So the review's premise, that any code anywhere could write `Quantity.unsafe(0)`,
 was false for Bynk source and true for the TypeScript around it. The record
 puts it plainly: "The real, reachable hole was the exported `.unsafe` on
 refined types in emitted code."
@@ -122,6 +127,9 @@ shipped in v0.156 in July 2026, removed the hatch:
 
 > A refined or alias type has no `.unsafe`. Its only construction paths are
 > `.of` (run-time check, `Result`) and compile-time literal admission.
+
+An alias type, a new name over another type such as `type Id = Int`, follows
+the same rule.
 
 That leaves two doors, and the showcase uses both. A literal written where a
 `Quantity` is expected is checked by the compiler and admitted as it is:
@@ -173,8 +181,8 @@ checking `.of`, "so an unchecked hatch would only subtract a check".
 - **Host TypeScript pays the same.** The record is frank that this was a
   breaking change for hand-written TypeScript that called `unsafe` on
   generated code, "exactly the bypass ADR 0014 forbade by convention". A
-  binding that produces refined values now calls `.of` and treats an `Err` as
-  a bug.
+  binding that produces refined values calls `.of` and treats an `Err` as a
+  bug, as 0014 always asked; now it has no other choice.
 - **It closes the door, not the wall.** The record says no code, "Bynk **or**
   host TypeScript", can now mint a refined value without its rule being
   checked. That holds for every constructor Bynk generates. But the emitted
@@ -183,18 +191,17 @@ checking `.of`, "so an unchecked hatch would only subtract a check".
   with any brand. What 0182 removed is the *offered* way round: there's no
   longer a function in the generated API that skips the check, so a bypass
   has to be written out in full, where a reviewer can see it.
-- **Room to revisit.** The record leaves the opaque hatch as the one
-  unchecked constructor, and suggests a build summary of where `.unsafe` is
-  used as worth having for auditing those. It doesn't propose bringing the
-  refined one back.
+- **No room left to revisit.** The record leaves the opaque hatch as the one
+  unchecked constructor, and gives no route back for the refined one.
 
 ## Read the record
 
 - [0182: a refined type has no `.unsafe`](https://github.com/bynk-lang/bynk/blob/main/design/decisions/0182-refined-no-user-unsafe.md),
   the record this post follows
-- [0001](https://github.com/bynk-lang/bynk/tree/main/design/decisions), on
-  the closed set of literals the compiler admits against a refined type, and
-  0014, on boundary ids constructed through `.of`, its two neighbours
+- [0001](https://github.com/bynk-lang/bynk/blob/main/design/decisions/0001-literal-admission-set.md),
+  on the closed set of literals the compiler admits against a refined type,
+  and [0014](https://github.com/bynk-lang/bynk/blob/main/design/decisions/0014-refined-ids-privileged-constructor.md),
+  on boundary ids constructed through `.of`, its two neighbours
 - [Refined types](https://bynk-lang.org/reference/refined-types/) in the
   reference, and
   [Refined literal admission](https://bynk-lang.org/book/concepts/type-system/refined-literal-admission/)
