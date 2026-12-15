@@ -5,9 +5,9 @@ workingTitle: "The escape hatch we removed"
 level: designing
 showcase: refined-types
 tags: [types, validation]
-status: ready
-pr:
-published:
+status: published
+pr: https://github.com/bynk-lang/blog/pull/58
+published: 2026-12-21
 video: none
 ---
 
