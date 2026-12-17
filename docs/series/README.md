@@ -55,6 +55,7 @@ some content.
 | 13 Dec 2026 | A brand the compiler keeps | Coming from TypeScript | 5 days |
 | 16 Dec 2026 | Accepted is a promise | Inside the showcase | 3 days |
 | 21 Dec 2026 | The escape hatch we removed | Behind the decision | 5 days |
+| 28 Dec 2026 | Which failure did you get? | The problem with… | 7 days |
 
 The next post is due three, five or seven days after the last one in the
 table above. Add each post to the table when it's published.
