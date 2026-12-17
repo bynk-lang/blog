@@ -5,9 +5,9 @@ workingTitle: "Which failure did you get?"
 level: designing
 showcase: concurrency
 tags: [concurrency, errors]
-status: ready
+status: published
 pr:
-published:
+published: 2026-12-28
 video: none
 ---
 
