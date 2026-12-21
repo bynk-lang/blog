@@ -96,13 +96,12 @@ asks, and remove an item's line once it's published.
 5. [turn-up-5](turn-up-5.md): Build it with Bynk
 6. [sequence-diagrams](sequence-diagrams.md): A closer look
 7. [turn-up-6](turn-up-6.md): Build it with Bynk
-8. [agents](agents.md): Coming from TypeScript
-9. [actors](actors.md): Inside the showcase
-10. [time](time.md): The problem with…
-11. [turn-up-7](turn-up-7.md): Build it with Bynk
-12. [portability](portability.md): Behind the decision
-13. [turn-up-8](turn-up-8.md): Build it with Bynk
-14. [whats-new-next](whats-new-next.md): What's new in Bynk
-15. [sql](sql.md): The problem with…
-16. [turn-up-9](turn-up-9.md): Build it with Bynk
-17. [websocket](websocket.md): Inside the showcase
+8. [actors](actors.md): Inside the showcase
+9. [time](time.md): The problem with…
+10. [turn-up-7](turn-up-7.md): Build it with Bynk
+11. [portability](portability.md): Behind the decision
+12. [turn-up-8](turn-up-8.md): Build it with Bynk
+13. [whats-new-next](whats-new-next.md): What's new in Bynk
+14. [sql](sql.md): The problem with…
+15. [turn-up-9](turn-up-9.md): Build it with Bynk
+16. [websocket](websocket.md): Inside the showcase

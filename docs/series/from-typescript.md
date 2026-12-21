@@ -47,7 +47,7 @@ A working plan, not a promise. Items with a backlog file are written up in
 | # | Row of the translation table | Showcase | Level | Notes |
 |---|---|---|---|---|
 | 1 | Hand-rolled branded types → **opaque types** | `websocket` | first-steps | *A brand the compiler keeps*. **Published 13 Dec 2026.** Backlog: [opaque-types](../backlog/opaque-types.md) |
-| 2 | A hand-written Durable Object class → an **agent** | `storage-and-queries` | building | Backlog: [agents](../backlog/agents.md) |
+| 2 | A hand-written Durable Object class → an **agent** | `storage-and-queries` | building | *The housekeeping you don't write*. **Published 2 Jan 2027.** Backlog: [agents](../backlog/agents.md) |
 | 3 | Dependencies wired by hand or with decorators → **capabilities** and **providers** | `capabilities-and-providers` | building | Pairs with *The problem with hidden dependencies*: write one, link the other |
 | 4 | A Worker `fetch` handler and a router → a **`from http` service** | `serve-a-page`, `forms` | first-steps | Route order (v0.659) and typed path parameters are worth showing |
 | 5 | A discriminated union and a `switch` with no `default` → a **sum type** and an exhaustive **`match`** | `pattern-matching` | first-steps | |

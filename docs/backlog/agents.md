@@ -5,9 +5,9 @@ workingTitle: "Your Durable Object, declared"
 level: building
 showcase: storage-and-queries
 tags: [agents, data]
-status: ready
+status: published
 pr:
-published:
+published: 2027-01-02
 video: none
 ---
 
