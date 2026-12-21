@@ -6,7 +6,7 @@ level: building
 showcase: storage-and-queries
 tags: [agents, data]
 status: published
-pr:
+pr: https://github.com/bynk-lang/blog/pull/62
 published: 2027-01-02
 video: none
 ---
