@@ -1,7 +1,7 @@
 ---
 title: "The housekeeping you don't write"
 description: "From a hand-written Cloudflare Durable Object to a Bynk agent: indexes, expiring entries and trimmed logs declared on the state, and the code Bynk emits."
-date: 2027-01-02
+date: 2027-01-03
 authors: matthew
 tags: [agents, data]
 excerpt: "A Durable Object starts small, then grows an index, an expiry sweep and a log trimmer. A Bynk agent declares all three on its state."

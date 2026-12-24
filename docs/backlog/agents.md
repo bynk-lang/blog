@@ -7,7 +7,7 @@ showcase: storage-and-queries
 tags: [agents, data]
 status: published
 pr: https://github.com/bynk-lang/blog/pull/62
-published: 2027-01-02
+published: 2027-01-03
 video: none
 ---
 
