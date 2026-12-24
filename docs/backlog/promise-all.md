@@ -5,9 +5,9 @@ workingTitle: "Which failure did you get?"
 level: designing
 showcase: concurrency
 tags: [concurrency, errors]
-status: ready
-pr:
-published:
+status: published
+pr: https://github.com/bynk-lang/blog/pull/61
+published: 2026-12-29
 video: none
 ---
 
