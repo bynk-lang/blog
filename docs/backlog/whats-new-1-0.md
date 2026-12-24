@@ -6,7 +6,7 @@ level: building
 showcase: [agent-state-machine, results-and-optionals]
 tags: [getting-started, tooling, data, deployment]
 status: published
-pr:
+pr: https://github.com/bynk-lang/blog/pull/65
 published: 2026-12-24
 video: none
 ---
