@@ -3,15 +3,19 @@
 Each post looks back over recent releases: what changed, why it changed, and
 what it means for code people have already written.
 
-## Bynk doesn't have big releases
+## What a post covers
 
-Bynk is built in small, specified increments, and every merge gets its own
-version. Version 0.639 alone has more than thirty patch releases. So a post
-in this series covers a **span** of versions, not one release. The title is
-the post's own point, as for every post (see
-[Title and file name](../writing-a-post.md#title-and-file-name)), so name the
-span in the opening paragraphs instead, such as "v0.639.2 to v0.884.8", and
-in the slug and the description.
+Since v1.0.0, only a release has a version: a merged change waits on
+`unreleased.md` until a release carries it. A minor release (1.1.0) may add
+features, and a patch (1.0.1) adds nothing a program can depend on. So a post
+usually covers a minor release and the patches before it.
+
+Before v1.0.0, every merge got its own version, so the first posts each
+covered a **span** of them. Either way, the title is the post's own point, as
+for every post (see
+[Title and file name](../writing-a-post.md#title-and-file-name)). Name the
+release or the span in the opening paragraphs instead, and in the slug and
+the description.
 
 Roughly one post a month is enough. Write one sooner if a notable change
 lands, such as a new capability, a breaking change, or a feature leaving
@@ -68,3 +72,4 @@ and a link to it is enough.
 | 1 | From 0.639.1, the version the first posts were written against, to whatever is current when it's written | Read the release rows since 0.639.1 and pick what a developer would notice. Published as [whats-new-0-884](../backlog/whats-new-0-884.md), covering v0.639.2 to v0.884.8 |
 | 2 | From v0.884.9 to v0.902.18 (released 4 December 2026) | Published as [whats-new-0-902](../backlog/whats-new-0-902.md), on the release day |
 | 3 | From v0.903.0 to v0.940.0 (released 12 December 2026) | Published as [whats-new-0-940](../backlog/whats-new-0-940.md), on the release day |
+| 4 | From v0.940.0 to v1.0.0 (released 24 December 2026) | Published as [whats-new-1-0](../backlog/whats-new-1-0.md), on the release day. Opens with a short introduction to Bynk, since 1.0 brings new readers |
