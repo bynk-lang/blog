@@ -8,7 +8,7 @@ excerpt: "Open the Bynk starter in your browser, run it, change it and deploy it
 level: first-steps
 series: build-it
 repo: starter
-bynkVersion: 0.639.1
+bynkVersion: 0.940.0
 video: https://youtu.be/pmTofaDHflo
 ---
 
@@ -183,7 +183,7 @@ handler runs. In the response, `path` names the field, and the violation names
 the type whose rule it broke:
 
 ```text
-{"kind":"RefinementViolation","path":"$.message","violation":{"field":"Message","message":"must be non-empty","value":""}}
+{"kind":"RefinementViolation","path":"$.message","violation":{"field":"Message","message":"must be non-empty","rule":{"kind":"NonEmpty"}}}
 ```
 
 That's the `Message` type from step 3, enforced at the edge of the service.
@@ -215,8 +215,8 @@ The second is about data you've already stored:
 
 ```text
 [bynk.agent.non_additive_state_change] Error: agent `Guestbook`'s stored state
-  changed in a way deployed data cannot be read through — field(s) retyped:
-  entries (entries.rating added without a default)
+  changed in a way deployed data cannot be read through — field(s) added
+  without a default: entries (entries.rating)
 ```
 
 When you ran `bynk dev` in step 6, Bynk recorded the shape of everything the
