@@ -43,10 +43,8 @@ live?
 1. `bynk new turn-up --name turnup`, and a tour of what it made (`bynk.toml`,
    `.gitignore`, `src/turnup.bynk`, a "hello" HTTP service left alone until
    part 2). Plain `bynk new turn-up` fails: a dash isn't legal in a Bynk name,
-   so show the error and the `--name` fix. Run `bynk test` ("no tests found").
-   If the reader uses git, have them add `/out` to `.gitignore`: `bynk test`
-   writes compiled TypeScript there and the scaffold doesn't ignore it
-   (bynk-lang/bynk#4361; drop this if a release fixes it).
+   so show the error and the `--name` fix. Run `bynk test`:
+   the project's first test, `tests/turnup.test.bynk`, passes.
 2. A commons for the domain, and `type Capacity = Int where …` (1 to 500).
 3. `type Title = String where …` (a length range).
 4. The `Gathering` record (an event, in the reader's words; see the naming note in the series plan): title, capacity, start time (an `Instant`).
@@ -74,7 +72,7 @@ live?
 
 ## Code to quote
 
-- `01-an-event/` (bynk-lang/turn-up#1, Bynk v0.655.0):
+- `01-an-event/` (bynk-lang/turn-up#1, moved to Bynk v1.0.0 on 24 December 2026):
   - `src/gatherings.bynk`: `commons gatherings` with `Capacity`
     (`InRange(1, 500)`), `Title` (`MinLength(3) && MaxLength(80)`), the
     `Gathering` record, `gathering(title, capacity, startsAt)` built with `.of`
@@ -82,14 +80,14 @@ live?
   - `tests/gatherings.bynk`: six cases, including both bounds and a short title.
   - Changing `smallRoom()`'s `12` to `0` gives
     ``[bynk.refine.literal_violates] literal 0 does not satisfy `InRange` required by type `Capacity` ``.
-    Show that error in step 7, and set `bynkVersion: 0.655.0`.
+    Show that error in step 7, and set `bynkVersion: 1.0.0`.
 
 ## Facts to check
 
-Checked against v0.655.0 and recorded above: what `bynk new` generates (a
-context with one HTTP service, no commons), the predicate syntax, and the
-literal-admission diagnostic. If the post's `bynkVersion` moves past 0.655.0,
-check them again.
+Checked against v0.655.0, again against v1.0.0-rc.28, and recorded above: what
+`bynk new` generates (a context with one HTTP service and its test, no
+commons), the predicate syntax, and the literal-admission diagnostic. If the
+post's `bynkVersion` moves past 1.0.0, check them again.
 
 ## Sources
 
