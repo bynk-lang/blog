@@ -137,9 +137,11 @@ const [stock, price, delivery] = await __bynkSettleAll([() => deps.Stock.level(s
 ```
 
 So `par` is the careful `allSettled` pattern, written once, in the compiler.
-Like structured concurrency, nothing the block starts outlives the handler.
-Unlike most of it, `par` doesn't cancel the siblings when one fails: it lets
-them finish, for a reason we'll come to.
+Like structured concurrency, the block doesn't finish until every branch has
+settled. Unlike most of it, `par` doesn't cancel the siblings when one fails:
+it lets them finish, for a reason we'll come to. (`race` and `within`, below,
+are the deliberate exception: a branch that uses one can settle while the call
+it gave up on is still running.)
 
 ### `race`: first to succeed
 
@@ -183,7 +185,7 @@ which is why the unit says `consumes bynk { TimedOut }`.)
 Here's the part that surprises people. When `race` picks a winner, the loser
 is **not cancelled**. When `within` gives up waiting, the courier call is
 **not cancelled** either. Each is handed to the Worker's `waitUntil`, which
-keeps it alive after the response goes out, and it runs to the end. The
+keeps it alive after the response goes out so that it can finish. The
 showcase's tests say so in so many words:
 
 ```bynk
@@ -197,8 +199,9 @@ abandoned effect wouldn't mean "it didn't happen"; it would mean "it might
 have half happened". Decision record
 [0687](https://github.com/bynk-lang/bynk/blob/main/design/decisions/0687-effect-within-timeout.md),
 which added `within`, chose to let the work finish: the cost is that "you
-cannot assume it did not", as the Book puts it, but you're never left with a
-half-done write. [0691](https://github.com/bynk-lang/bynk/blob/main/design/decisions/0691-effect-race.md)
+cannot assume it did not", as the Book puts it, but the work gets the chance
+to finish, within the platform's limits, rather than being cut off as soon as
+the response goes out. [0691](https://github.com/bynk-lang/bynk/blob/main/design/decisions/0691-effect-race.md)
 made the same choice for `race`.
 
 Real cancellation, of the kind structured concurrency offers, was considered
@@ -207,8 +210,8 @@ capability, adapter and binding". For the one case where work must truly stop,
 an HTTP request, `Fetch` has its own `timeout`, which aborts the request.
 
 That's also why `par` waits rather than cancels. It's the same trade: a fast
-failure waits for a slow sibling, so nothing the block started is left running
-when the handler ends.
+failure waits for a slow sibling, so no branch is still unsettled when the
+block ends.
 
 ## The trade-offs
 
@@ -223,7 +226,8 @@ when the handler ends.
   handler doesn't hear about a fault until everything else has settled. With
   a 200 ms courier and a stock lookup that fails at once, the page still
   takes 200 ms to fail. That's the price of a fault that doesn't depend on
-  timing.
+  timing. If a sibling might hang, give it a `within`: while one branch never
+  settles, the block never raises another's fault.
 - **The cut-off isn't Bynk's.** `waitUntil` keeps the abandoned work alive,
   but only within the platform's limits: Cloudflare gives it up to 30 seconds
   after the response, shared across a request, and cancels anything still
