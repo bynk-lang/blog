@@ -5,7 +5,7 @@ workingTitle: "Watching a request happen"
 level: building
 showcase: concurrency
 tags: [tooling, concurrency]
-status: idea                      # ready once bynk-lang/bynk#5540 (race, within and par in the sequence diagram) is fixed
+status: idea                      # ready once the showcase is on a release with the fix for bynk-lang/bynk#5540 (in v1.0.0-rc.28, not 0.940.0)
 pr:
 published:
 video: none

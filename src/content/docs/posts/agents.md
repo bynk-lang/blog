@@ -1,6 +1,6 @@
 ---
 title: "The housekeeping you don't write"
-description: "From a hand-written Cloudflare Durable Object to a Bynk agent: secondary indexes, expiring entries and trimmed logs declared on the state, and the code Bynk emits."
+description: "From a hand-written Cloudflare Durable Object to a Bynk agent: indexes, expiring entries and trimmed logs declared on the state, and the code Bynk emits."
 date: 2027-01-02
 authors: matthew
 tags: [agents, data]
@@ -242,11 +242,15 @@ even when a handler waits on something slow.
   gives up with `AgentBusy`, which an HTTP handler answers as
   `503 Service Unavailable` with `Retry-After: 1` (record
   [0930](https://github.com/bynk-lang/bynk/blob/main/design/decisions/0930-agent-busy-503.md)).
-  `@busyAfter(d)` can shorten that wait, but not lengthen it.
-- **Expiry happens on use, not on a timer.** A lapsed `Cache` entry reads as
+  `@busyAfter(d)` can shorten that wait, but not lengthen it. And because a
+  handler would be waiting for itself, agents can't call each other in a
+  loop: if `X` calls `Y` and `Y` calls the same `X` back, that call faults at
+  once with `ReentrantAgentCall`.
+- **Expired entries go on a commit, not on a timer.** A lapsed `Cache` entry reads as
   absent straight away. It's only deleted when a handler that uses the cache
-  commits, at most 64 entries per commit. So a cache that nothing touches any
-  more keeps its expired entries, and a big backlog drains 64 at a time.
+  commits, at most 64 entries per commit, and a handler that only reads, like
+  `held`, has nothing to commit. So a cache that's only read, or not touched
+  at all, keeps its expired entries, and a big backlog drains 64 at a time.
   `@retain` prunes when you append, so a log that stops growing stops being
   trimmed.
 - **Scans read everything.** A keyed read touches one entry, but a filter on
