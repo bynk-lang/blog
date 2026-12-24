@@ -132,10 +132,10 @@ Below the agent is the HTTP service:
 
 ```bynk
 service api from http {
-	on POST("/books/:book/entries") (
-		book: BookName,
-		body: Entry
-	) -> Effect[HttpResult[Entry]] by Visitor {
+	on POST("/books/:book/entries") (book: BookName, body: Entry)
+		-> Effect[HttpResult[Entry]]
+		by Visitor
+	{
 		do Guestbook(book).sign(body)
 		Created(body)
 	}
