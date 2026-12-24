@@ -34,8 +34,8 @@ the release candidates found in production.
 
 The help desk's `Ticket` agent and the till's price line are quoted from the
 showcase and checked. Two blocks are ` ```bynk nocheck `: `roundTrip`, run on
-0.940.0 and 1.0.0-rc.28 to get the two results the post gives, and a `sql`
-literal, checked and tested on 1.0.0-rc.28. Replace the second if the showcase
+0.940.0 and 1.0.0 to get the two results the post gives, and a `sql`
+literal, checked and tested on 1.0.0. Replace the second if the showcase
 starts to use `sql` literals.
 
 ## Facts to check

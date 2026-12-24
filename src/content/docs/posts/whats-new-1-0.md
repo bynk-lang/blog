@@ -210,7 +210,7 @@ so this list is shorter than usual.
 From 0.940.0, the `Int` change is the only breaking one, and most programs need
 no edit. All 34 projects in the
 [showcase](https://github.com/bynk-lang/showcase) pass their checks and tests
-on the last candidate without a line changed.
+on 1.0.0 without a line changed.
 
 1. Run `bynk check --int-overflow` once. It's a list of places to look, not a
    list of mistakes. In the showcase's
@@ -284,7 +284,7 @@ Book. To upgrade, the [Install](https://bynk-lang.org/book/introduction/install/
 page has the binaries; the tag is `v1.0.0`.
 
 The help desk and the till are quoted from the showcase. The rounding example
-isn't: it was run on 0.940.0 and on the last candidate to get the two results
+isn't: it was run on 0.940.0 and on 1.0.0 to get the two results
 above. The `sql` literal follows the Book's guide.
 
 Version numbers mean something different from here. Every merged change used to

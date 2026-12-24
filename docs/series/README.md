@@ -55,11 +55,9 @@ some content.
 | 13 Dec 2026 | A brand the compiler keeps | Coming from TypeScript | 5 days |
 | 16 Dec 2026 | Accepted is a promise | Inside the showcase | 3 days |
 | 21 Dec 2026 | The escape hatch we removed | Behind the decision | 5 days |
+| 24 Dec 2026 | What you write now keeps working | What's new in Bynk | 3 days (the v1.0.0 release day) |
 | 29 Dec 2026 | Which failure did you get? | The problem with… | 5 days |
 | 3 Jan 2027 | The housekeeping you don't write | Coming from TypeScript | 5 days |
-
-A *What's new* post goes out on its release's own day, outside this rhythm, so
-it isn't counted in the gaps, and most aren't in the table.
 
 The next post is due three, five or seven days after the last one in the
 table above. Add each post to the table when it's published.
