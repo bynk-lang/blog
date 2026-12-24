@@ -43,7 +43,6 @@ state. Each ticket is one:
 agent Ticket {
 	key id: TicketId
 
-	// A sum has no zero, so the initialiser names the start state.
 	store status: Cell[Status] = Open
 	store assignee: Cell[Option[Engineer]]
 	store reopens: Cell[Int]
@@ -176,8 +175,9 @@ so this list is shorter than usual.
   agent so that its data moves to the current shape. It now runs each
   environment on that environment's own Cloudflare account, which
   `bynk deploy` records.
-- **Migrations read empty maps.** *Behind the decisions*, below, has the
-  story.
+- **Migrations read more old maps.** A `migrate from` step can now read a map
+  that was empty, or whose keys aren't text or an `Int`. *Behind the
+  decisions*, below, has the story of the first.
 
 ### The language
 
@@ -215,7 +215,7 @@ on the last candidate without a line changed.
 1. Run `bynk check --int-overflow` once. It's a list of places to look, not a
    list of mistakes. In the showcase's
    [`results-and-optionals`](https://github.com/bynk-lang/showcase/tree/main/results-and-optionals)
-   project, it names this line, which prices an order at a till:
+   project, it names two lines. This one prices an order at a till:
 
    ```bynk
    Ok(Priced { quantity: n, pence: product.pence * n })
@@ -228,7 +228,9 @@ on the last candidate without a line changed.
    such as `Int where InRange(0, 1_000_000)`, or use `Decimal` if it's really
    that large.
 3. If you have a `migrate from` step that reads a stored map, don't deploy it
-   from a release before 1.0.0-rc.28. The next section explains why.
+   from a release before 1.0.0-rc.28. Earlier releases can fail to load a record
+   whose map was empty, or whose keys aren't text or an `Int`. The next section
+   tells the story of the first.
 4. If `CLOUDFLARE_ACCOUNT_ID` is set, your next `bynk deploy` adds the account's
    ID to `bynk.deploy.lock`. It isn't a secret, so commit the file as usual.
 
@@ -262,7 +264,8 @@ has to be reported.
 works outside the repository. So before 1.0.0, three applications already
 in production moved from one candidate to the next across the `Int` change,
 using only the published notes. None needed an edit. One of them then ran a migration on its live
-data, and [it found a bug](https://github.com/bynk-lang/bynk/issues/5597). An
+data, which was only two records, and
+[it still found a bug](https://github.com/bynk-lang/bynk/issues/5597). An
 agent with an empty map stores nothing for it, the migration step didn't
 expect that, and so a record with an empty map failed to load. No data was
 lost, because a load that fails writes nothing back. The fix is in
