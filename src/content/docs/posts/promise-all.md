@@ -1,7 +1,7 @@
 ---
 title: "Which failure did you get?"
 description: "Promise.all and Promise.race: why the error you see depends on timing, what keeps running after you answer, and how Bynk's par, race and within behave."
-date: 2026-12-28
+date: 2026-12-29
 authors: matthew
 tags: [concurrency, errors]
 excerpt: "Run three calls at once and the error you see depends on which failed first. Bynk's par reports the same one every time, and says plainly what it doesn't cancel."

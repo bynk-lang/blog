@@ -7,7 +7,7 @@ showcase: concurrency
 tags: [concurrency, errors]
 status: published
 pr: https://github.com/bynk-lang/blog/pull/61
-published: 2026-12-28
+published: 2026-12-29
 video: none
 ---
 
