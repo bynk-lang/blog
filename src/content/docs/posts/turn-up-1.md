@@ -8,7 +8,7 @@ excerpt: "Part 1 of Turn up: an empty folder, a record for an event, and rules t
 series: build-it
 level: first-steps
 repo: turn-up/01-an-event
-bynkVersion: 0.655.0
+bynkVersion: 1.0.0
 ---
 
 An event needs a title and a number of places. "Fifty places" is fine.
@@ -17,6 +17,10 @@ workshop in a room above a pub. The usual fix is a function that checks,
 which everyone has to remember to call. This post puts the rule somewhere it
 can't be forgotten.
 
+*Updated on 24 December 2026 for Bynk 1.0.0: `bynk new` now makes a first
+test and ignores `out/` for you, so the steps are a little shorter. The types
+and their rules haven't changed.*
+
 ## Where we are
 
 Nowhere yet: this part starts from an empty folder. If you haven't used Bynk
@@ -24,7 +28,7 @@ before, [Getting started with Bynk](../getting-started/) shows a finished
 project in half an hour, and the Book's
 [tutorial](https://bynk-lang.org/book/tutorials/first-program/) teaches the
 language one feature at a time. You don't need either to follow along, but
-you'll need Bynk 0.655.0 installed.
+you'll need Bynk 1.0.0 installed.
 
 Over this series we'll build *Turn up*, a sign-up service for small events.
 An organiser creates an event with a limited number of places, people sign up
@@ -61,7 +65,10 @@ gatherings:
   ✓ a title must be at least three characters
   ✓ a literal capacity is checked when it compiles
 
-6 passed, 0 failed.
+turnup:
+  ✓ the home page greets the visitor
+
+7 passed, 0 failed.
 ```
 
 ## The steps
@@ -98,12 +105,14 @@ turn-up/
   bynk.toml
   src/
     turnup.bynk
+  tests/
+    turnup.test.bynk
 ```
 
 `bynk.toml` marks the root of the project. Your code lives under `src/`, and
-tests will go under `tests/`. `src/turnup.bynk` holds a small HTTP service
-that says hello: leave it alone for now, because part 2 explains it and
-puts it to work.
+tests under `tests/`. `src/turnup.bynk` holds a small HTTP service that says
+hello, and `tests/turnup.test.bynk` checks that it does: leave them both
+alone for now, because part 2 explains them and puts them to work.
 
 Run the tests:
 
@@ -112,16 +121,15 @@ bynk test
 ```
 
 ```text
-bynk test: warning: no tests found in .
+Running tests...
+
+turnup:
+  ✓ the home page greets the visitor
+
+1 passed, 0 failed.
 ```
 
-That's right: there aren't any yet. If you're using git, add one line to
-`.gitignore` now. `bynk test` writes the compiled TypeScript to `out/`, and
-the scaffold in 0.655.0 doesn't ignore it (a later release will):
-
-```text
-/out
-```
+One test already, and it passes. We'll add our own beside it.
 
 ### 2. Describe an event
 
@@ -257,11 +265,9 @@ A gathering from unchecked values, such as a form or a request.
 Each refined field goes through its `.of`, which returns a `Result`; `?`
 hands back the first rule that fails.
 ---
-fn gathering(
-	title: String,
-	capacity: Int,
-	startsAt: Instant
-) -> Result[Gathering, ValidationError] {
+fn gathering(title: String, capacity: Int, startsAt: Instant)
+	-> Result[Gathering, ValidationError]
+{
 	let t = Title.of(title)?
 	let c = Capacity.of(capacity)?
 	Ok(Gathering { title: t, capacity: c, startsAt: startsAt })
@@ -324,7 +330,7 @@ Run `bynk check` again, and it's quiet.
 
 ### 8. Write the tests
 
-Make a `tests/` folder, and in it a file `tests/gatherings.bynk`:
+Make a file `tests/gatherings.bynk`:
 
 ```bynk
 suite gatherings {
@@ -378,7 +384,8 @@ bynk check
 bynk test
 ```
 
-`bynk check` says nothing, and `bynk test` runs six tests:
+`bynk check` says nothing, and `bynk test` runs your six tests and the
+project's first one:
 
 ```text
 Running tests...
@@ -391,14 +398,15 @@ gatherings:
   ✓ a title must be at least three characters
   ✓ a literal capacity is checked when it compiles
 
-6 passed, 0 failed.
+turnup:
+  ✓ the home page greets the visitor
+
+7 passed, 0 failed.
 ```
 
 There's no service to call with `curl` yet: that's the next part. Your
 project should now match
-[01-an-event](https://github.com/bynk-lang/turn-up/tree/main/01-an-event),
-apart from `src/turnup.bynk`, which we left alone, and the line you added
-to `.gitignore` (the repository ignores `out/` for every part at once).
+[01-an-event](https://github.com/bynk-lang/turn-up/tree/main/01-an-event).
 
 ## What you've learned
 
