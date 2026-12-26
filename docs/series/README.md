@@ -58,6 +58,7 @@ some content.
 | 24 Dec 2026 | What you write now keeps working | What's new in Bynk | 3 days (the v1.0.0 release day) |
 | 29 Dec 2026 | Which failure did you get? | The problem with… | 5 days |
 | 3 Jan 2027 | The housekeeping you don't write | Coming from TypeScript | 5 days |
+| 6 Jan 2027 | Highlighting isn't checking | A closer look | 3 days |
 
 The next post is due three, five or seven days after the last one in the
 table above. Add each post to the table when it's published.
