@@ -59,7 +59,9 @@ as soon as the page loaded, and the escaped one waited for the click.
 So the author of a string has to remember to escape each value, choose the
 escape that suits its position, and know the positions where no escape is
 enough. **Typed HTML** gives that work to the compiler. It's experimental, so
-its details may still change, but it's already in production use at Agilearn.
+its details may still change, but it's already in production: Agilearn builds
+the HTML for its branded emails with it, and moved there from strings tagged
+`"""html`, the same step this post takes.
 
 ## A tour
 
