@@ -49,6 +49,11 @@ The two listeners depend on the checkout, but only to name its event. The
 checkout depends on neither of them, and the listeners don't know about each
 other. Each context has a test file of its own.
 
+(The showcase project has grown since this post was written. Orders now carry
+a `channel`, a third listener, `shop.channels`, counts orders by it, and the
+loyalty scheme says how often to retry. The code below is the current code,
+and the post follows the two listeners it started with.)
+
 ## A walk through the code
 
 **The checkout declares what it announces.** `src/shop/orders.bynk` starts by
@@ -58,26 +63,33 @@ saying what it needs and what it shares:
 context shop.orders
 
 consumes bynk { Events }
-exports transparent { OrderPlaced, Region }
+exports transparent { OrderPlaced, Region, Channel }
 ```
 
 `Events` is the capability that emits events: a power a handler must ask for
 in its signature before it can use it. `exports transparent` lets other contexts see
-`OrderPlaced` and `Region`, fields and all, which a listener needs in order to
-read an order. Then comes the event itself, which is just a record shape:
+`OrderPlaced` and the types of its fields, `Region` and `Channel`, which a
+listener needs in order to read an order. Then comes the event itself, which is just a record shape:
 
 ```bynk
 type Region = enum { Domestic, International }
 
+type Channel = enum { Web, App, Phone }
+
 ---
 A fact: an order was placed. An event is a plain record shape, declared in the
 one context allowed to emit it.
+
+`channel` was added later. Its default is what an event that was already on its
+way reads as. `@schema(2)` says that this is the second shape, and the compiler
+checks it against `bynk.schema.lock`.
 ---
-event OrderPlaced = {
+event OrderPlaced @schema(2) = {
 	orderId: String,
 	customer: String,
 	region: Region,
 	totalPence: Int,
+	channel: Channel = Channel.Web,
 }
 ```
 
@@ -92,7 +104,7 @@ refuses an empty one, and only announces an order it accepted:
 
 ```bynk
 service checkout {
-	on call(orderId: String, customer: String, region: Region, totalPence: Int)
+	on call(orderId: String, customer: String, region: Region, totalPence: Int, channel: Channel)
 		-> Effect[Result[(), String]]
 		by Caller
 		given Events
@@ -105,6 +117,7 @@ service checkout {
 				customer: customer,
 				region: region,
 				totalPence: totalPence,
+				channel: channel,
 			})
 			Ok(())
 		}
@@ -123,33 +136,43 @@ fire-and-forget: the checkout learns nothing about who heard the event or how
 they got on, which is exactly what keeps it independent of them. Nothing in
 this file mentions loyalty or sales.
 
+`@schema(2)` and the default on `channel` came with that later change: the
+event's shape gained a field, and an order announced before it did reads as
+`Channel.Web`.
+
 **The loyalty scheme subscribes, with a filter.** In `src/shop/loyalty.bynk`,
 a service listens for the event. Its header names what it hears, and a pattern
 narrows it to domestic orders:
 
 ```bynk
 service AwardPoints from Events(OrderPlaced { region: Region.Domestic, .. }) {
+	delivery {
+		retries: 8,
+		retryDelay: 30.seconds,
+	}
+
 	on event(e: OrderPlaced) -> Effect[()] {
 		Points(e.customer).award(e.orderId, e.totalPence / PencePerPoint)
 	}
 }
 ```
 
-The filter is worth understanding precisely. Every subscriber is still
-delivered every `OrderPlaced`. The code the compiler generates for this
-service checks the pattern first, and drops an international order before
-the body runs. So `e` is still an ordinary `OrderPlaced` inside the handler:
+The filter is worth understanding precisely. At 0.639, every subscriber is
+still delivered every `OrderPlaced`, and the code the compiler generates for
+this service checks the pattern first, dropping an international order before
+the body runs. (Since 0.884, the checkout checks the pattern before it sends.) So `e` is still an ordinary `OrderPlaced` inside the handler:
 the pattern decides *whether* the body runs, not what type `e` has.
 
 The body hands the work to `Points`, an **agent**: a piece of state, here
-each customer's balance, together with the handlers that change it. One
-point is earned per whole pound, so `PencePerPoint` is `100`.
+each customer's balance, together with the handlers that change it. The
+`delivery` section, added later, says how hard to try again if the body fails.
+One point is earned per whole pound, so `PencePerPoint` is `100`.
 
 **The same order can arrive twice.** The Book describes event delivery as
 *at least once*, and tells listeners to expect duplicates: an emission can
 reach a listener again, for instance after a restart. That's a promise about
-duplicates, not retries: Bynk doesn't re-run a listener that failed (more on
-that below). A more ordinary duplicate comes from the customer. One whose
+duplicates, not retries: at 0.639, Bynk didn't re-run a listener that failed
+(more on that below). A more ordinary duplicate comes from the customer. One whose
 checkout timed out may resubmit it, which emits a second, separate event for
 the same order. If the loyalty scheme simply added points each time, a customer could
 earn them twice. So `Points` keeps a record of the orders it has already
@@ -216,8 +239,11 @@ design. (The checkout's Worker does change: the compiler gives it a
 connection to each listener, so adding one means deploying the checkout
 again.)
 
-**What events don't do yet.** The Book is candid about the current limits,
-and they shape how you'd use events in a real system:
+**What events don't do yet.** These were the limits when this post was
+written, for Bynk 0.639. Later versions changed most of them: a listener that
+fails is now retried, its pattern filters the delivery itself, and it can call
+its publisher, but order is no longer kept.
+[Events you can count on](../whats-new-0-884/) has the details. At 0.639:
 
 - **No retry, and no replay.** If a listener fails while handling an event,
   the failure is logged, and its siblings still get theirs. But that delivery
@@ -251,13 +277,13 @@ announce a refused one:
 
 ```bynk
 case "a placed order is announced once" {
-	let r <- checkout.call("o-1", "ada", Region.Domestic, 2500)
+	let r <- checkout.call("o-1", "ada", Region.Domestic, 2500, Channel.App)
 	expect r is Ok(_)
 	expect Events.emit called once
 }
 
 case "a refused order is never announced" {
-	let r <- checkout.call("o-2", "ada", Region.Domestic, 0)
+	let r <- checkout.call("o-2", "ada", Region.Domestic, 0, Channel.App)
 	expect r is Err(_)
 	expect Events.emit called 0 times
 }

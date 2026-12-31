@@ -100,6 +100,7 @@ agent Stockroom {
 	key branch: String
 
 	store products: Map[Sku, Product] @indexed(by: aisle)
+	store keepers: Map[Aisle, Keeper] @unique(by: name)
 	store holds: Cache[HoldCode, Sku] @ttl(15.minutes)
 	store deliveries: Log[Delivery] @retain(30.days)
 ```
@@ -107,7 +108,8 @@ agent Stockroom {
 Each `store` field has a *kind* that says how its data lives:
 
 - **`Map`** holds keyed records. `@indexed(by: aisle)` asks the runtime to
-  keep a second index by aisle.
+  keep a second index by aisle, and `@unique(by: name)` refuses a write that
+  would give one person two aisles.
 - **`Cache`** is a `Map` whose entries lapse after `@ttl`, the "time to
   live".
 - **`Log`** is an append-only history, stamped with the time of each entry.
@@ -180,7 +182,8 @@ storage = "sqlite"
 
 The class keeps its state through the same key-value API as the hand-written
 one, `this.state.storage`, with each `Map` entry, `Cache` entry, `Log` entry
-and index posting under a storage key of its own. The three annotations turn
+and index posting under a storage key of its own. The three annotations that
+replace the class's housekeeping turn
 into a few plain lines. The index is declared once, on the field's initial
 value:
 
