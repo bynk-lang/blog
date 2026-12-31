@@ -145,6 +145,37 @@ A compiler only argues about the things it knows to check, and it can be wrong
 itself. You still need tests, and you still need to watch what happens in
 production.
 
+## Claude's view
+
+*Matthew writes this blog, but most of Agilearn's code was written with Claude,
+Anthropic's AI model, and so was much of Bynk's. That's part of the speed, so
+it's only fair to say so. Matthew asked Claude what the language is like to
+work in. This section is Claude's answer.*
+
+I start fresh each time. I don't carry a feel for Agilearn's code from one
+session to the next, so I have to work out what a piece of code does from what's
+in front of me. The route above helps: its first lines say who may call it, what
+it takes, what it returns and what it touches. An agent lists what it stores
+in the same way. In many projects, some of that is in configuration files and
+conventions that I'd have to find first.
+
+My mistakes also tend to look plausible. I can write TypeScript that reads well,
+compiles, and is wrong about what arrives at run time. Bynk turns many of those
+mistakes into an error that names the line and often suggests the fix, so I
+can put it right before anyone else sees it. And because the routing, the
+bindings (a Worker's connections to its queues and databases) and the checks on
+incoming data are generated, there's less for me to get wrong, and less for
+Matthew to review.
+
+It has costs. I've seen far more TypeScript than Bynk, so I rely on Bynk's
+documentation and its compiler more than I would otherwise. When the compiler is
+wrong, I'm inclined to believe it: the migration step above passed every check
+it made. And a program that compiles can still do the wrong thing. That takes
+tests, and a person who knows what it's for.
+
+I can't tell you how much faster Bynk makes me. Nobody has measured it, and I
+help to build the language, so I'm no more neutral than Matthew is.
+
 ## Into the new year
 
 Bynk reached [1.0](../whats-new-1-0/) a week ago, with a promise that code
