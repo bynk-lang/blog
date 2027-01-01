@@ -8,7 +8,7 @@ excerpt: "A review asked Bynk to confine the unchecked door into its refined typ
 series: behind-the-decision
 level: designing
 showcase: refined-types
-bynkVersion: 0.940.0
+bynkVersion: 1.6.0
 ---
 
 Almost every type system that checks your values also gives you a way round
@@ -155,7 +155,7 @@ fn addOne(line: Line) -> Result[Line, ValidationError] {
 (`?` passes an `Err` straight back to the caller.)
 
 The emitted TypeScript changed to match. In a build of the showcase at Bynk
-0.940.0, `Quantity`'s constructor object has `of` and its check, and no
+1.6.0, `Quantity`'s constructor object has `of` and its check, and no
 `unsafe`. The admitted literal in `firstQuantity` becomes an inline cast
 where it's used:
 
