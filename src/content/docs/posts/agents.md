@@ -8,7 +8,7 @@ excerpt: "A Durable Object starts small, then grows an index, an expiry sweep an
 series: from-typescript
 level: building
 showcase: storage-and-queries
-bynkVersion: 0.940.0
+bynkVersion: 1.6.0
 ---
 
 A shop keeps its stockroom in a Durable Object, one per branch. At first it's
@@ -168,7 +168,7 @@ one row per group:
 
 There's no hidden service behind this. `bynk build --target workers` writes
 an ordinary Durable Object class and a `wrangler.toml` that binds it. This
-is the binding, from a build at 0.940.0:
+is the binding, from a build at 1.6.0:
 
 ```toml
 [[durable_objects.bindings]]

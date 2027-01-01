@@ -8,7 +8,7 @@ excerpt: "Run three calls at once and the error you see depends on which failed 
 series: the-problem-with
 level: designing
 showcase: concurrency
-bynkVersion: 0.940.0
+bynkVersion: 1.6.0
 ---
 
 A product page needs three things: how many are in stock, the price, and a
