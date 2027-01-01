@@ -57,7 +57,8 @@ some content.
 | 21 Dec 2026 | The escape hatch we removed | Behind the decision | 5 days |
 | 24 Dec 2026 | What you write now keeps working | What's new in Bynk | 3 days (the v1.0.0 release day) |
 | 29 Dec 2026 | Which failure did you get? | The problem with… | 5 days |
-| 3 Jan 2027 | The housekeeping you don't write | Coming from TypeScript | 5 days |
+| 31 Dec 2026 | The argument comes first | (stands alone) | 2 days (the end of the year) |
+| 3 Jan 2027 | The housekeeping you don't write | Coming from TypeScript | 3 days |
 | 6 Jan 2027 | Highlighting isn't checking | A closer look | 3 days |
 
 The next post is due three, five or seven days after the last one in the
